@@ -1,0 +1,1737 @@
+\documentclass[../mainv1.tex]{subfiles}
+\begin{document}
+
+
+\ifdefined\ReviewMasterDocument\else
+\articletype{}
+\title{}
+\author{Mahbub Rahaman}
+\fi
+
+\begingroup
+
+% Local helper for ragged-right table cells (scoped to this group).
+\newcommand*{\mrrag}{\raggedright\hspace{0pt}}
+
+%=======================================================================
+\section{The problem of Floquet thermalization}
+\label{mr:sec:thermalization}
+%=======================================================================
+
+Floquet engineering rests on a simple premise: a judiciously chosen
+periodic drive endows a quantum system with an effective static
+Hamiltonian whose properties may be absent from, or difficult to realize
+in, the undriven system. Topological band structures, synthetic gauge
+fields and dynamically renormalized couplings are prominent
+examples~\cite{oka2009photovoltaic, kitagawa2010topological,
+lindner2011floquet, jotzu2014experimental, eckardt2017colloquium,
+oka2019floquet, harper2020topology}. For non-interacting particles this
+premise can, in principle, be honoured indefinitely, because each
+single-particle Floquet state is an exact, time-periodic solution of the
+Schr\"odinger equation. In an interacting many-body system, however, the
+drive plays a second and less welcome role. Since the Hamiltonian depends
+explicitly on time, energy is no longer conserved, and a generic
+interacting system absorbs energy from the drive until its local
+properties become indistinguishable from those of a featureless state at
+infinite temperature~\cite{lazarides2014equilibrium, dalessio2014long,
+ponte2015periodically, moessner2017equilibration}. This phenomenon, known
+as Floquet heating, is the principal obstacle to Floquet engineering in
+many-body systems, and any strategy for avoiding it presupposes an
+understanding of how it occurs.
+
+Two questions organize this section and the next. The first is kinetic:
+\emph{how, and how fast, does a periodically driven many-body system
+absorb energy?} The second is statistical: \emph{what state does the
+system reach at late times, and can any initial state retain a memory of
+its preparation?} We shall see that the first question is answered by
+rate equations built on Fermi's golden rule (FGR) and on kinetic
+equations for quasiparticles, whereas the second is answered by a Floquet
+generalization of the eigenstate thermalization hypothesis (ETH). The two
+answers are complementary: kinetic theory predicts the rate at which
+energy is absorbed, while Floquet ETH predicts the endpoint of the
+absorption. Section~\ref{mr:sec:evasion} then reverses the logic and asks
+which restrictions on the dynamics invalidate the assumptions underlying
+Floquet ETH, thereby allowing a driven system to evade heating.
+
+Readers seeking broader background will find pedagogical treatments of
+non-equilibrium dynamics, quantum chaos and thermalization in isolated
+systems in Refs.~\cite{polkovnikov2011colloquium, dalessio2016quantum,
+mori2018thermalization, mallayya2019prethermalization}, of high-frequency expansions and Floquet
+engineering in Refs.~\cite{bukov2015universal, eckardt2017colloquium,
+oka2019floquet, sen2021analytic}, and of equilibration, conservation laws
+and order in Floquet matter in Refs.~\cite{moessner2017equilibration,
+haldar2022statistical, ho2023quantum}.
+
+\paragraph{Conventions.} Throughout this section and the next we set
+$\hbar = k_{\mathrm{B}} = 1$. A periodic Hamiltonian $H(t) = H(t+T)$ has
+period $T$ and angular frequency $\Omega = 2\pi/T$. We consider lattice
+systems of $L$ sites with a finite-dimensional local Hilbert space of
+dimension $q$, so that the many-body Hilbert space has dimension
+$D = q^{L}$, and we denote by $J$ a characteristic local energy scale,
+for instance the largest energy that a single local term of the
+Hamiltonian can exchange. Operators are written without hats,
+$\mathbb{I}$ denotes the identity operator, and $\mathcal{J}_0$ denotes
+the Bessel function of the first kind of order zero.
+
+%-----------------------------------------------------------------------
+\subsection{Stroboscopic dynamics and the infinite-temperature benchmark}
+\label{mr:sec:strobo}
+%-----------------------------------------------------------------------
+
+The evolution operator over one period,
+\begin{equation}
+  U_F \equiv U(T,0)
+  = \mathcal{T}\exp\!\left[-i\int_0^T H(t)\,\mathrm{d}t\right]
+  = \sum_{\alpha=1}^{D} e^{-i\varepsilon_\alpha T}\,
+    |\phi_\alpha\rangle\langle\phi_\alpha| ,
+  \label{mr:eq:UF}
+\end{equation}
+where $\mathcal{T}$ denotes time ordering, is called the Floquet operator.
+Its eigenvectors $|\phi_\alpha\rangle$ are the Floquet states at the
+stroboscopic times $t = nT$, and the phases $\varepsilon_\alpha$ are the
+quasienergies~\cite{shirley1965solution, sambe1973steady}. Because
+$e^{-i\varepsilon_\alpha T}$ is unchanged under
+$\varepsilon_\alpha\to\varepsilon_\alpha+\Omega$, quasienergies are
+defined only modulo $\Omega$ and may be restricted to a
+Floquet--Brillouin zone, $-\Omega/2<\varepsilon_\alpha\le\Omega/2$.
+Correspondingly, the Floquet Hamiltonian $H_F = (i/T)\ln U_F$ is defined
+only up to the choice of branch of the logarithm. An initial state
+$|\psi(0)\rangle = \sum_\alpha c_\alpha|\phi_\alpha\rangle$ evolves
+stroboscopically as
+\begin{equation}
+  |\psi(nT)\rangle = U_F^{\,n}|\psi(0)\rangle
+  = \sum_\alpha c_\alpha\, e^{-i\varepsilon_\alpha nT}|\phi_\alpha\rangle ,
+  \qquad n\in\mathbb{Z}.
+  \label{mr:eq:strobo}
+\end{equation}
+Between stroboscopic times the state additionally undergoes a periodic
+micromotion. Because this section concerns the slow evolution over many
+cycles, we focus on stroboscopic observations, for which the micromotion
+is invisible; micromotion will reappear when we discuss the coherent
+reversal underlying exact Floquet flat bands in
+Section~\ref{mr:sec:flat}.
+
+To fix ideas, consider an isolated interacting spin chain driven as
+$H(t) = H_0 + g(t)V$, where $H_0$ is a non-integrable reference
+Hamiltonian, $V$ is a sum of local terms, and $g(t)$ is a $T$-periodic
+function. In a representative example~\cite{kim2014testing,
+ikeda2021fermi}, $H_0$ is an Ising chain in a longitudinal field
+supplemented by further couplings that break integrability, and
+$V = h_x\sum_i\sigma^x_i$ is a transverse field whose sign is reversed
+every half period. A natural measure of heating is the energy density of
+the reference Hamiltonian,
+\begin{equation}
+  e(n) = \frac{1}{L}\,\langle\psi(nT)|H_0|\psi(nT)\rangle ,
+  \label{mr:eq:energydensity}
+\end{equation}
+monitored after each cycle, starting from a low-energy state of $H_0$
+such as its ground state or a thermal state at low temperature.
+
+Because the spectrum of $H_0$ is bounded, the energy density cannot grow
+without limit. In the absence of any conservation law respected by the
+drive, the natural benchmark is the infinite-temperature state
+$\rho_\infty = \mathbb{I}/D$, for which
+\begin{equation}
+  \langle O\rangle_\infty = \frac{\mathrm{Tr}\,O}{D},
+  \qquad
+  e_\infty = \frac{\mathrm{Tr}\,H_0}{LD}.
+  \label{mr:eq:infT}
+\end{equation}
+If the drive preserves a symmetry or a conserved charge, such as the
+total particle number, the Hilbert space decomposes into sectors $s$ of
+dimension $D_s$ that the dynamics never connects. The relevant benchmark
+is then the sector-resolved average $\mathrm{Tr}_s O/D_s$, where
+$\mathrm{Tr}_s$ denotes the trace over sector $s$.
+
+Two remarks are in order. First, the global state remains pure at all
+times, since the evolution is unitary. ``Heating to infinite
+temperature'' is therefore a statement about local observables and,
+equivalently, about the reduced density matrices of finite subsystems,
+which approach $\mathbb{I}_A/q^{|A|}$ for a subsystem $A$ of $|A|$ sites.
+The entanglement entropy of half of the chain then approaches the Page
+value $S_{\mathrm{Page}}\simeq(L/2)\ln q-1/2$ characteristic of random
+pure states~\cite{page1993average}. Second, the existence of a finite
+infinite-temperature benchmark relies on the boundedness of the local
+Hilbert space. Bosonic systems with unbounded local occupation numbers,
+and continuum systems, possess no such state; in these cases energy may
+grow without bound, for instance through parametric
+instabilities~\cite{lellouch2017parametric, wintersperger2020parametric},
+although single-particle interference can arrest this growth in special
+cases such as the quantum kicked rotor~\cite{fishman1982chaos}.
+
+Why should infinite temperature be the generic endpoint? An intuitive
+argument rests on the counting of states. A periodic drive transfers
+energy in integer multiples of $\Omega$. Starting from a low-energy
+state, transitions to higher energies are favoured over transitions to
+lower energies simply because the many-body density of states increases
+exponentially with energy below the middle of the spectrum. The system
+therefore performs a biased random walk in energy space, which stops only
+when upward and downward transitions balance, that is, when all states
+are equally populated~\cite{dalessio2013many, bunin2011universal,
+ponte2015periodically}. Section~\ref{mr:sec:kinetic} turns this picture
+into quantitative rate equations, and Section~\ref{mr:sec:feth} explains
+why, at the level of eigenstates, the infinite-temperature state is the
+only possible stationary state of a generic driven system.
+
+%-----------------------------------------------------------------------
+\subsection{Eigenstate thermalization: from static to Floquet systems}
+\label{mr:sec:feth}
+%-----------------------------------------------------------------------
+
+\subsubsection{Static ETH and the diagonal ensemble.}
+We first recall how thermalization arises in an isolated system with a
+time-independent Hamiltonian $H_0 = \sum_m E_m|m\rangle\langle m|$. An
+initial state $|\psi(0)\rangle = \sum_m c_m|m\rangle$ evolves as
+$|\psi(t)\rangle = \sum_m c_m e^{-iE_mt}|m\rangle$, so that
+\begin{equation}
+  \langle O(t)\rangle = \sum_m |c_m|^2 O_{mm}
+  + \sum_{m\neq n} c_m^* c_n\, e^{i(E_m-E_n)t}\, O_{mn},
+  \qquad O_{mn}\equiv\langle m|O|n\rangle .
+  \label{mr:eq:Ot}
+\end{equation}
+In a generic interacting system the spectrum has no systematic
+degeneracies, and the off-diagonal terms dephase at long times. The
+long-time average is therefore given by the \emph{diagonal ensemble},
+\begin{equation}
+  \overline{O} \equiv \lim_{\tau\to\infty}\frac{1}{\tau}
+  \int_0^\tau\langle O(t)\rangle\,\mathrm{d}t
+  = \sum_m |c_m|^2\, O_{mm},
+  \label{mr:eq:diag}
+\end{equation}
+which depends on the initial state through exponentially many weights
+$|c_m|^2$. Thermalization requires that this dependence collapse onto a
+dependence on the conserved energy alone. The eigenstate thermalization
+hypothesis~\cite{deutsch1991quantum, srednicki1994chaos,
+srednicki1999approach, rigol2008thermalization, dalessio2016quantum}
+explains how the collapse occurs. It posits that the matrix elements of a
+local (few-body) observable in the eigenbasis of a non-integrable
+Hamiltonian take the form
+\begin{equation}
+  O_{mn} = \mathcal{O}(\bar{E})\,\delta_{mn}
+  + e^{-S(\bar{E})/2} f_O(\bar{E},\omega)\, R_{mn},
+  \label{mr:eq:eth}
+\end{equation}
+where $\bar{E} = (E_m+E_n)/2$ and $\omega = E_n-E_m$, $S(\bar{E})$ is the
+thermodynamic entropy at energy $\bar{E}$, $\mathcal{O}(\bar{E})$ and
+$f_O(\bar{E},\omega)$ are smooth functions of their arguments, and the
+$R_{mn}$ are pseudo-random numbers of zero mean and unit variance. The
+first term implies that the diagonal elements vary smoothly with energy.
+Because the energy distribution $|c_m|^2$ of a physical initial state has
+a width that is subextensive in $L$, Eq.~\eqref{mr:eq:diag} then reduces
+to $\overline{O} = \mathcal{O}(\langle H_0\rangle)$, which coincides with
+the microcanonical prediction and, for local observables, with the
+canonical one. The second term controls the temporal fluctuations, which
+are exponentially small in $L$, and encodes the dynamics:
+$|f_O(\bar{E},\omega)|^2$ is, up to density-of-states factors, the
+spectral function of $O$ at frequency $\omega$. This function will
+reappear in Section~\ref{mr:sec:kinetic} as the quantity that controls
+heating rates.
+
+Systems with an extensive number of local conservation laws evade this
+scenario. In integrable systems, the diagonal ensemble retains a memory of
+all conserved quantities and is described by a generalized Gibbs
+ensemble~\cite{rigol2007relaxation, vidmar2016generalized}; in
+many-body localized systems, the conserved quantities are emergent and
+quasi-local, as discussed in Section~\ref{mr:sec:mbl}.
+
+\subsubsection{Floquet ETH.}
+In a driven system, the role of the eigenstates $|m\rangle$ is played by
+the Floquet states $|\phi_\alpha\rangle$, and the role of the energies by
+the quasienergies $\varepsilon_\alpha$. The stroboscopic analogue of
+Eq.~\eqref{mr:eq:diag} follows directly from Eq.~\eqref{mr:eq:strobo}:
+provided the quasienergy spectrum is non-degenerate modulo $\Omega$, the
+off-diagonal terms dephase, and
+\begin{equation}
+  \overline{O} \equiv \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}
+  \langle\psi(nT)|O|\psi(nT)\rangle
+  = \sum_\alpha |c_\alpha|^2\,\langle\phi_\alpha|O|\phi_\alpha\rangle .
+  \label{mr:eq:floquetdiag}
+\end{equation}
+The crucial difference from the static case is that quasienergy cannot
+play the role of energy. First, because $\varepsilon_\alpha$ is defined
+only modulo $\Omega$, quasienergies cannot be ordered into ``low'' and
+``high''. Second, and more physically, folding the spectrum into the
+Floquet--Brillouin zone mixes states of very different energy density.
+The many-body bandwidth of $H_0$ grows linearly with $L$, whereas the
+Floquet--Brillouin zone has the fixed width $\Omega$; in a large system,
+eigenstates of $H_0$ drawn from the entire spectrum therefore fall within
+any small window of quasienergy. Lazarides, Das and Moessner showed that,
+as a consequence, a generic Floquet state of an interacting non-integrable
+system is a superposition of exponentially many eigenstates of the
+undriven Hamiltonian drawn from its entire extensive
+spectrum~\cite{lazarides2014equilibrium}. Its local expectation values
+carry no information about any particular energy density, and the smooth
+function $\mathcal{O}(\bar{E})$ of Eq.~\eqref{mr:eq:eth} is replaced by a
+constant:
+\begin{equation}
+  \langle\phi_\alpha|O|\phi_\beta\rangle \simeq
+  \frac{\mathrm{Tr}\,O}{D}\,\delta_{\alpha\beta}
+  + D^{-1/2}\, g_O(\varepsilon_\alpha-\varepsilon_\beta)\, R_{\alpha\beta},
+  \label{mr:eq:feth}
+\end{equation}
+where $g_O$ is a smooth function and the $R_{\alpha\beta}$ are again
+pseudo-random. This is the Floquet ETH~\cite{lazarides2014equilibrium,
+dalessio2014long, ponte2015periodically}. The factor
+$D^{-1/2} = e^{-S_\infty/2}$, where $S_\infty = \ln D$ is the
+infinite-temperature entropy, replaces the factor $e^{-S(\bar{E})/2}$ of
+static ETH. When symmetries are present, Eq.~\eqref{mr:eq:feth} applies
+within each sector, with $\mathrm{Tr}\,O/D$ replaced by
+$\mathrm{Tr}_sO/D_s$.
+
+Inserting Eq.~\eqref{mr:eq:feth} into Eq.~\eqref{mr:eq:floquetdiag} and
+using $\sum_\alpha|c_\alpha|^2 = 1$ gives
+\begin{equation}
+  \overline{O} = \frac{\mathrm{Tr}_s O}{D_s} + O\big(D_s^{-1/2}\big),
+  \label{mr:eq:fethresult}
+\end{equation}
+independently of the weights $|c_\alpha|^2$. Apart from its symmetry
+sector, the initial state has dropped out entirely. This is a much
+stronger loss of memory than in static systems, in which the late-time
+state remembers at least the energy, and it is in this precise sense that
+a driven ergodic system ``heats to infinite temperature'': its
+stroboscopic late-time state is locally indistinguishable from the
+maximum-entropy state compatible with the symmetries of the drive. Kim,
+Ikeda and Huse found numerically that the Floquet eigenstates of a driven
+Ising chain obey ETH even more closely than the eigenstates of the
+corresponding static Hamiltonian, and attributed this to the removal of
+the constraint of energy conservation~\cite{kim2014testing}.
+Equivalently, the half-chain entanglement entropy of typical Floquet
+eigenstates approaches the infinite-temperature value, independently of
+quasienergy~\cite{ponte2015many, mizuta2020exact}.
+
+\subsubsection{Random-matrix diagnostics.}
+Floquet ETH is accompanied by random-matrix statistics of the
+quasienergies. D'Alessio and Rigol showed that, for interacting spin
+chains driven by periodic sudden quenches, the Floquet operator displays
+the spectral properties of random unitary matrices drawn from the
+circular ensembles~\cite{dalessio2014long}. The appropriate ensemble is
+determined by the antiunitary symmetries of $U_F$ rather than by those of
+the instantaneous Hamiltonians: if the drive possesses a generalized
+time-reversal symmetry, $U_F$ belongs to the circular orthogonal ensemble
+(COE); otherwise, it belongs to the circular unitary ensemble (CUE).
+Regnault and Nandkishore showed that a Floquet system can belong to a
+different random-matrix class from its instantaneous Hamiltonian, that a
+periodically driven system can thermalize even when the instantaneous
+Hamiltonian is integrable, and, conversely, that a generically
+thermalizing Floquet system can display integrable behaviour at
+commensurate drive frequencies~\cite{regnault2016floquet}. The last
+observation foreshadows several of the mechanisms of
+Section~\ref{mr:sec:evasion}.
+
+A convenient diagnostic is the ratio of consecutive quasienergy spacings,
+$r_n = \min(\delta_n,\delta_{n+1})/\max(\delta_n,\delta_{n+1})$ with
+$\delta_n = \varepsilon_{n+1}-\varepsilon_n$~\cite{oganesyan2007localization}.
+Its mean takes the values $\langle r\rangle\simeq0.5307$ for the COE and
+$\langle r\rangle\simeq0.5996$ for the CUE, which for large matrices
+coincide with the values for the Gaussian orthogonal and unitary
+ensembles, and $\langle r\rangle = 2\ln2-1\simeq0.386$ for uncorrelated
+(Poissonian) levels~\cite{atas2013distribution}. An attractive feature of
+Floquet systems is that, when Floquet ETH holds, the density of
+quasienergies is uniform across the Floquet--Brillouin zone, so that no
+spectral unfolding is required. A complementary probe is the spectral
+form factor
+\begin{equation}
+  K(t) = \frac{1}{D^2}\left|\sum_{\alpha} e^{-i\varepsilon_\alpha t}\right|^2 ,
+  \label{mr:eq:sff}
+\end{equation}
+evaluated at stroboscopic times $t = nT$, which exhibits the
+dip--ramp--plateau structure characteristic of quantum chaos and will
+serve as a diagnostic of heating suppression in
+Section~\ref{mr:sec:flat}.
+
+\subsubsection{Finite-size effects, integrability and the thermodynamic limit.}
+The infinite-temperature fixed point is a statement about the
+thermodynamic limit, and numerical studies of small systems require care.
+D'Alessio and Rigol identified three regimes in driven spin
+chains~\cite{dalessio2014long}. For short periods, the Floquet
+Hamiltonian is well approximated by the time-averaged Hamiltonian, as
+predicted by the lowest order of the Magnus expansion; for long periods,
+$U_F$ behaves like a circular random matrix; and a crossover regime
+separates the two. A finite-size scaling analysis showed that the
+crossover moves to shorter periods as $L$ increases, which led to the
+conclusion that, in the thermodynamic limit and for any non-zero period,
+$U_F$ has circular-ensemble statistics, $H_F$ is non-local, and the
+late-time state is the infinite-temperature state. The origin of the
+finite-size effect is transparent: a finite system has a bounded
+many-body bandwidth $W\propto LJ$, and if $\Omega$ exceeds the energy that
+can be absorbed in any accessible transition, resonant absorption is
+absent at leading order. Finite systems can accordingly display
+non-thermal Floquet eigenstates. Seetharam \emph{et al}, for instance,
+found gaps in the quasienergy spectrum and non-thermal doublon densities
+in a chain of spinless fermions with a driven interaction, which they
+traced to an emergent integrability at large interaction strength that
+breaks down with a power-law dependence on system
+size~\cite{seetharam2018absence}. An early proposal of a many-body
+localization transition in energy space for driven ergodic
+systems~\cite{dalessio2013many} should be viewed in the same light:
+subsequent analyses indicated that generic ergodic systems delocalize in
+energy space and heat to infinite temperature for both local and global
+driving, whereas many-body localized systems can remain localized at
+finite energy density~\cite{lazarides2014equilibrium,
+ponte2015periodically, lazarides2015fate}. As we shall see in
+Section~\ref{mr:sec:highfreq}, the heating rate at large $\Omega$ is
+exponentially small in $\Omega/J$ but non-zero. Apparent non-heating in a
+small system at high frequency can therefore reflect either a finite-size
+effect or a long-lived prethermal plateau, and distinguishing the two
+requires systematic scaling with both system size and time.
+
+Integrable systems constitute a second exception. For driven systems that
+can be mapped onto free fermions, the Floquet operator possesses an
+extensive set of local conserved quantities $\{I_k\}$, and the
+stroboscopic late-time state is described by a periodic generalized Gibbs
+ensemble, $\rho_{\mathrm{PGE}}\propto\exp(-\sum_k\lambda_kI_k)$, obtained
+by maximizing an appropriately defined entropy subject to these
+constraints~\cite{russomanno2012periodic, lazarides2014periodic}.
+Integrability is, however, fragile: generic interactions destroy it, and
+the system then heats.
+
+%-----------------------------------------------------------------------
+\subsection{Kinetic theory of Floquet heating}
+\label{mr:sec:kinetic}
+%-----------------------------------------------------------------------
+
+Floquet ETH predicts where a driven ergodic system ends up, but not how
+quickly it gets there. The latter question is of direct practical
+importance, because Floquet engineering is useful only on time scales
+shorter than the heating time. This subsection develops the kinetic
+description of heating, starting from linear response and progressing to
+non-perturbative and quasiparticle formulations.
+
+\subsubsection{Linear response and Fermi's golden rule.}
+Consider a weak monochromatic drive, $H(t) = H_0 + gV\cos(\Omega t)$, and
+let the system initially be described by a mixture
+$\rho = \sum_m p_m|m\rangle\langle m|$ of eigenstates of $H_0$. To second
+order in $g$, the drive induces transitions $|m\rangle\to|n\rangle$ at
+the FGR rates
+\begin{equation}
+  \Gamma_{m\to n} = \frac{\pi g^2}{2}\,|V_{nm}|^2
+  \left[\delta(E_n-E_m-\Omega) + \delta(E_n-E_m+\Omega)\right],
+  \label{mr:eq:fgr}
+\end{equation}
+which correspond to the absorption and emission of a single quantum of
+the drive. The resulting rate of energy absorption is
+\begin{equation}
+  \frac{\mathrm{d}E}{\mathrm{d}t}
+  = \sum_{m,n}p_m(E_n-E_m)\,\Gamma_{m\to n}
+  = \frac{g^2\Omega}{2}\,\chi''_V(\Omega),
+  \label{mr:eq:dEdt}
+\end{equation}
+where
+\begin{equation}
+  \chi''_V(\omega) = \pi\sum_{m,n}(p_m-p_n)\,|V_{nm}|^2\,
+  \delta(\omega-E_n+E_m)
+  = \pi\left(1-e^{-\beta\omega}\right)S_V(\omega)
+  \label{mr:eq:chi}
+\end{equation}
+is the absorptive (dissipative) part of the response function of $V$, and
+$S_V(\omega) = \sum_{m,n}p_m|V_{nm}|^2\,\delta(\omega-E_n+E_m)$ is the
+corresponding dynamical structure factor, i.e.\ the Fourier transform of
+the autocorrelation function $\langle V(t)V(0)\rangle$. The second
+equality in Eq.~\eqref{mr:eq:chi} holds, by detailed balance, for a
+thermal state at inverse temperature $\beta$. Equation~\eqref{mr:eq:dEdt}
+is the familiar statement that energy absorption is governed by the
+dissipative response at the drive frequency, and it already contains two
+essential lessons. First, heating rates are measurable linear-response
+quantities. Second, the factor $(1-e^{-\beta\Omega})$ vanishes as
+$\beta\to0$: absorption and stimulated emission balance at infinite
+temperature, so that heating terminates there, in agreement with Floquet
+ETH.
+
+The ETH ansatz~\eqref{mr:eq:eth} connects the heating rate directly to the
+eigenstate structure of the undriven system. Because
+$|V_{nm}|^2 = e^{-S(\bar{E})}|f_V(\bar{E},\omega)|^2$ for $m\neq n$, the
+sum over final states in $S_V(\omega)$ compensates the exponentially small
+prefactor, and $S_V(\Omega)$ is determined, up to a factor
+$e^{\beta\Omega/2}$ that tends to unity at infinite temperature, by
+$|f_V(\bar{E},\Omega)|^2$. Mallayya and Rigol exploited this connection.
+Using numerical linked-cluster expansions formulated directly in the
+thermodynamic limit, they observed a robust regime in which the energy
+approaches its infinite-temperature value exponentially in time, with
+rates in excellent agreement with FGR, and they proposed that measuring
+heating rates as functions of $\Omega$ can probe $f_V(\omega)$
+experimentally, in both non-integrable and integrable
+systems~\cite{mallayya2019heating}.
+
+The exponential approach follows from Eq.~\eqref{mr:eq:dEdt} if the
+system is assumed to remain thermal with respect to $H_0$ at a slowly
+varying temperature. The canonical relation
+$\mathrm{d}E/\mathrm{d}\beta = -\sigma_E^2$, where $\sigma_E^2$ is the
+energy variance, then yields a closed equation for $\beta(t)$:
+\begin{equation}
+  \frac{\mathrm{d}\beta}{\mathrm{d}t}
+  = -\frac{1}{\sigma_E^2}\frac{\mathrm{d}E}{\mathrm{d}t}
+  = -\frac{\pi g^2\Omega}{2\sigma_E^2}\left(1-e^{-\beta\Omega}\right)S_V(\Omega).
+  \label{mr:eq:betaeq}
+\end{equation}
+At high temperature, $1-e^{-\beta\Omega}\simeq\beta\Omega$, and
+$\sigma_E^2$ and $S_V$ may be replaced by their infinite-temperature
+values $\sigma_\infty^2$ and $S_V^\infty(\Omega)$.
+Equation~\eqref{mr:eq:betaeq} then becomes
+$\mathrm{d}\beta/\mathrm{d}t = -\Gamma\beta$, with
+\begin{equation}
+  \Gamma = \frac{\pi g^2\Omega^2\,S_V^\infty(\Omega)}{2\sigma_\infty^2}.
+  \label{mr:eq:Gamma}
+\end{equation}
+For a local drive $V$, both $\sigma_\infty^2$ and $S_V^\infty$ are
+extensive, so that $\Gamma$ is intensive. Since
+$E-E_\infty\simeq-\beta\sigma_\infty^2$ at high temperature, the energy
+density relaxes as $e(t)-e_\infty\propto e^{-\Gamma t}$.
+
+\subsubsection{Energy-space rate equations and diffusion.}
+The FGR rates define a classical master equation for the populations
+$p_n$ of the eigenstates of $H_0$,
+\begin{equation}
+  \frac{\mathrm{d}p_n}{\mathrm{d}t}
+  = \sum_m\left(\Gamma_{m\to n}\,p_m - \Gamma_{n\to m}\,p_n\right).
+  \label{mr:eq:master}
+\end{equation}
+Since $V$ is Hermitian, $\Gamma_{m\to n} = \Gamma_{n\to m}$: the
+microscopic rates are symmetric. The drift towards higher energies in
+Eq.~\eqref{mr:eq:master} therefore originates entirely from the asymmetry
+in the number of available final states, which is the quantitative form
+of the counting argument of Section~\ref{mr:sec:strobo}. The uniform
+distribution $p_n = 1/D$ is a stationary solution and, for an ergodic set
+of transitions, the unique one; this is once more the infinite-temperature
+state. Coarse-graining Eq.~\eqref{mr:eq:master} over energy shells that
+are wide compared with the level spacing but narrow compared with
+$\Omega$, and treating each transition as a small step $\pm\Omega$ in
+energy, one obtains a Fokker--Planck equation for the energy distribution
+$P(E,t)$, which can be written in the form~\cite{bunin2011universal,
+dalessio2016quantum}
+\begin{equation}
+  \frac{\partial P}{\partial t}
+  = \frac{\partial}{\partial E}\left[\mathcal{D}(E)\,\rho(E)\,
+    \frac{\partial}{\partial E}\frac{P(E,t)}{\rho(E)}\right],
+  \label{mr:eq:fp}
+\end{equation}
+where $\rho(E)$ is the density of states and $\mathcal{D}(E)$ is the
+energy-diffusion coefficient, of order $\Omega^2$ times the total
+transition rate. Expanding the derivatives shows that the drift velocity
+in energy space equals $\beta(E)\mathcal{D}(E)+\partial_E\mathcal{D}(E)$,
+where $\beta(E) = \partial_E\ln\rho(E)$ is the microcanonical inverse
+temperature. This proportionality between drift and diffusion is an
+Einstein (fluctuation--dissipation) relation for energy transport in
+driven isolated systems. It implies that the mean energy drifts upwards
+only while $\beta>0$, and that the energy distribution broadens as it
+drifts; Bunin \emph{et al} showed that repeated cyclic driving produces
+universal energy distributions that differ from the Gibbs
+ensemble~\cite{bunin2011universal}. Gopalakrishnan, Knap and Demler used
+the spreading of this random walk in energy space to define an
+infinite-temperature generalization of the heating rate, which remains
+meaningful even when the mean energy no longer
+changes~\cite{gopalakrishnan2016regimes}.
+
+\subsubsection{High-frequency suppression and rigorous bounds.}
+\label{mr:sec:highfreq}
+What happens when the drive frequency is large compared with all local
+energy scales, $\Omega\gg J$? A single local term of the Hamiltonian can
+exchange at most an energy of order $J$, so the absorption of one quantum
+$\Omega$ requires the coordinated rearrangement of roughly $\Omega/J$
+local degrees of freedom. In perturbation theory, such a process arises
+only at order $n\sim\Omega/J$, and its amplitude is correspondingly small.
+In the language of ETH, the spectral function $|f_V(\omega)|^2$ of a
+local operator in a lattice system with bounded local terms decays at
+least exponentially for $\omega\gg J$~\cite{abanin2015exponentially,
+arad2016connecting, murthy2019bounds}; in one dimension the decay is
+expected to be faster than exponential, as suggested by the
+operator-growth hypothesis~\cite{parker2019universal}. The FGR
+rate~\eqref{mr:eq:Gamma} is therefore exponentially small,
+\begin{equation}
+  \Gamma \lesssim J\,e^{-\kappa\Omega/J},
+  \label{mr:eq:expslow}
+\end{equation}
+with $\kappa$ a constant of order unity.
+
+This estimate is not merely perturbative. Rigorous bounds establish that,
+for lattice systems with bounded local terms, the heating time grows at
+least exponentially with $\Omega/J$. Abanin, De Roeck and Huveneers proved
+such a bound for driven spin and fermion lattices, with logarithmic
+corrections in the exponent~\cite{abanin2015exponentially}; Mori,
+Kuwahara and Saito proved that the rate of energy absorption is
+exponentially small in the frequency for generic periodically driven
+quantum spin systems~\cite{mori2016rigorous}; Kuwahara, Mori and Saito
+showed that the Floquet--Magnus expansion, truncated at an optimal order
+$n_0\propto\Omega/J$, yields a local effective Hamiltonian that describes
+the dynamics accurately up to exponentially long
+times~\cite{kuwahara2016floquet}; and Abanin, De Roeck, Ho and Huveneers
+obtained related results by constructing a sequence of time-periodic
+unitary transformations~\cite{abanin2017effective, abanin2017rigorous}.
+Machado \emph{et al} extended these results to long-range
+interactions~\cite{machado2019exponentially}. The physical picture is
+that the Magnus (high-frequency) expansion,
+\begin{equation}
+  H_F = \sum_{k=0}^{\infty}H_F^{(k)},\qquad
+  H_F^{(0)} = \frac{1}{T}\int_0^T H(t)\,\mathrm{d}t,\qquad
+  H_F^{(1)} = \frac{1}{2iT}\int_0^T\!\mathrm{d}t_1\int_0^{t_1}\!\mathrm{d}t_2\,
+  \big[H(t_1),H(t_2)\big],\quad\ldots,
+  \label{mr:eq:magnus}
+\end{equation}
+in which $H_F^{(k)} = O(T^k)$, is asymptotic rather than convergent in an
+interacting many-body system: the local norm of the $k$th term grows
+factorially with $k$. Truncating the series at the order $n_0$ at which
+its terms are smallest yields a local effective Hamiltonian
+$H_{\mathrm{eff}}$ with an error of order
+$e^{-n_0}\sim e^{-\kappa\Omega/J}$. On time scales shorter than
+$\tau_*\sim J^{-1}e^{\kappa\Omega/J}$, $H_{\mathrm{eff}}$ is
+approximately conserved, and the system relaxes to a prethermal state
+described by a Gibbs ensemble of $H_{\mathrm{eff}}$; only on longer time
+scales does the residual, exponentially small coupling cause heating
+towards infinite temperature. This two-step scenario, known as Floquet
+prethermalization, underlies the long-lived non-equilibrium phases
+discussed later in this review~\cite{else2017prethermal, ho2023quantum}.
+The observation of D'Alessio and Rigol that heating in finite systems sets
+in where the Magnus expansion breaks down is the finite-size counterpart
+of this picture~\cite{dalessio2014long}.
+
+\subsubsection{Strong drives and the Floquet Fermi golden rule.}
+The bounds above assume that the drive amplitude is at most comparable to
+the local energy scale $J$. Many Floquet-engineering protocols instead
+employ drive amplitudes that grow in proportion to $\Omega$, in order to
+obtain a non-trivial effective Hamiltonian at large frequency. A standard
+example is a lattice subject to an oscillating force $F\cos(\Omega t)$,
+for which the effective nearest-neighbour hopping is renormalized as
+$J\to J\,\mathcal{J}_0(Fa/\Omega)$, where $a$ is the lattice
+spacing~\cite{dunlap1986dynamic, eckardt2017colloquium}. In such cases
+one first transforms to a rotating frame that removes the large
+oscillating term; the rotating-frame Hamiltonian has a bounded local norm,
+and the high-frequency arguments apply to it~\cite{bukov2015universal}.
+The effective Hamiltonian, however, now differs appreciably from $H_0$.
+The bare FGR, which treats $gV$ as a perturbation of $H_0$, then fails,
+because it does not distinguish the part of the drive that ``dresses''
+$H_0$ into $H_F$ from the part that causes transitions.
+
+Ikeda and Polkovnikov resolved this difficulty by formulating FGR in the
+eigenbasis of an approximate Floquet Hamiltonian~\cite{ikeda2021fermi}.
+Let $H_F$ be a local approximation to the Floquet Hamiltonian, obtained
+for instance by truncating the expansion~\eqref{mr:eq:magnus} at low
+order, with eigenstates $H_F|n\rangle = E_n|n\rangle$, and let
+$U_F^{\mathrm{app}} = e^{-iH_FT}$ be the corresponding approximate Floquet
+operator, with eigenphases $\theta_n = E_nT$. The exact Floquet operator
+differs from $U_F^{\mathrm{app}}$ by the near-identity unitary
+\begin{equation}
+  \delta U \equiv \big(U_F^{\mathrm{app}}\big)^\dagger U_F
+  \simeq \mathbb{I} + i\,\delta K ,
+  \label{mr:eq:deltaU}
+\end{equation}
+where the small Hermitian operator $\delta K$ is suppressed according to
+the order of the truncation. If $\delta U$ were the identity, the
+eigenstates of $H_F$ would be exactly stationary and no heating would
+occur; $\delta U$ is thus the generator of Floquet heating. To leading
+order in $\delta K$, the transition probability after $N\gg1$ cycles is
+\begin{equation}
+  \big|\langle n|U_F^N|m\rangle\big|^2
+  \simeq \Big|\sum_{k=1}^{N}e^{i(\theta_n-\theta_m)k}\Big|^2
+  \big|\langle n|\delta U|m\rangle\big|^2
+  \simeq 2\pi N\sum_{l\in\mathbb{Z}}\delta(\theta_n-\theta_m-2\pi l)\,
+  \big|\langle n|\delta U|m\rangle\big|^2 ,
+  \label{mr:eq:transprob}
+\end{equation}
+which defines the time-independent transition rates
+\begin{equation}
+  w_{m\to n} = \Omega\sum_{l\in\mathbb{Z}}
+  \delta(\theta_n-\theta_m-2\pi l)\,\big|\langle n|\delta U|m\rangle\big|^2 .
+  \label{mr:eq:floquetfgr}
+\end{equation}
+The populations $P_n$ of the eigenstates of $H_F$ then obey a master
+equation of the form~\eqref{mr:eq:master} with $\Gamma$ replaced by $w$.
+The delta functions express the conservation of the Floquet energy $E_n$
+modulo $\Omega$, that is, the absorption or emission of an integer number
+$l$ of drive quanta. When the drive is weak, $H_F\simeq H_0$, and the
+Floquet FGR reduces to the bare FGR. If, in addition, $H_F$ satisfies
+ETH, the system remains approximately in a Gibbs state of $H_F$,
+$\rho(t)\simeq e^{-\beta(t)H_F}/Z$, whose inverse temperature evolves as
+in Eq.~\eqref{mr:eq:betaeq}, with $E$ and $\sigma_E^2$ now the mean and
+variance of $H_F$.
+
+Ikeda and Polkovnikov tested this framework on a non-integrable spin chain
+whose transverse field is reversed every half
+period~\cite{ikeda2021fermi}. Figure~1 of Ref.~\cite{ikeda2021fermi}
+compares the bare FGR, the Floquet FGR and the exact time evolution of the
+energy density of $H_0$ for a weak and a strong drive. For the weak drive,
+both golden rules reproduce the exact dynamics; for the strong drive,
+under which $H_F$ is significantly dressed, only the Floquet FGR captures
+the heating, including the prethermal regime. Two further features make
+the approach attractive. The Floquet FGR depends only weakly on system
+size, so that thermodynamic-limit rates can be extracted from
+small-system calculations; and the system remains approximately thermal
+with respect to $H_F$, at a gradually rising temperature, throughout the
+heating process, so that Floquet engineering remains meaningful at finite
+temperature while the system heats. In a closely related approach, Mori
+constructed a time-dependent dressed Hamiltonian in a rotating frame
+defined by a truncated high-frequency expansion of the micromotion
+operator, and applied linear-response theory in that
+frame~\cite{mori2022heating}. A second-order truncation already yields
+quantitatively accurate heating rates beyond the linear-response regime,
+which implies that the information on heating is encoded in the first few
+terms of the high-frequency expansion, even though heating is often
+associated with the asymptotic divergence of that expansion. Rakcheev and
+L\"auchli proposed a complementary, non-perturbative route in which the
+heating rate is assembled from individual avoided level crossings of the
+Floquet propagator~\cite{rakcheev2022estimating}.
+
+\subsubsection{Quasiparticle kinetics: the Floquet--Boltzmann equation.}
+In weakly interacting systems, heating can be described at the level of
+quasiparticles. Genske and Rosch derived, from the Keldysh formalism, a
+Floquet--Boltzmann equation for periodically driven Fermi
+systems~\cite{genske2015floquet}. The theory rests on a separation of
+time scales. The rapid oscillations on the scale $T$ are treated exactly
+within Floquet theory, and quasiparticles are defined as eigenstates of
+the non-interacting Floquet Hamiltonian, i.e.\ Floquet--Bloch states with
+quasienergies $\varepsilon_\nu(\mathbf{k})$ in bands $\nu$. The slow
+evolution of their occupation numbers $f_\nu(\mathbf{k},t)$, on time
+scales much longer than $T$, is governed by a Boltzmann equation whose
+collision integral describes two-particle scattering. Schematically,
+writing $1\equiv(\nu_1,\mathbf{k}_1)$, and so on,
+\begin{equation}
+  \frac{\partial f_1}{\partial t}
+  = \sum_{2,3,4}\sum_{m\in\mathbb{Z}} W^{(m)}_{12\to34}\,
+  \delta(\varepsilon_1+\varepsilon_2-\varepsilon_3-\varepsilon_4+m\Omega)
+  \big[(1-f_1)(1-f_2)f_3f_4 - f_1f_2(1-f_3)(1-f_4)\big],
+  \label{mr:eq:fbe}
+\end{equation}
+where crystal momentum is conserved modulo a reciprocal-lattice vector and
+the scattering kernels $W^{(m)}$ are determined by the Fourier harmonics
+of the interaction matrix elements between the time-periodic
+Floquet--Bloch states. The essential difference from the equilibrium
+Boltzmann equation is the sum over $m$: energy is conserved only modulo
+$\Omega$, and collisions with $m\neq0$ exchange energy with the drive in
+units of $\Omega$. Processes with $m = 0$ alone would conserve the total
+quasienergy and could relax the occupations towards a thermal-like
+distribution within the Floquet bands; the processes with $m\neq0$
+preclude any such fixed point at finite temperature, and the interacting
+system heats up in the long-time limit. Genske and Rosch applied this
+formalism to compute the heating rate of fermions in a periodically
+shaken honeycomb lattice, the setting in which the topological Haldane
+model~\cite{haldane1988model} was realized with ultracold
+atoms~\cite{jotzu2014experimental}. This calculation connects the kinetic
+picture of heating directly to the Floquet topological phases discussed
+earlier in this review.
+
+Equation~\eqref{mr:eq:fbe} also makes the high-frequency suppression
+transparent at the kinetic level. A two-body collision can absorb the
+energy $m\Omega$ only if $|m|\Omega$ lies within the range of two-particle
+energy differences, which is bounded by a few times the single-particle
+bandwidth. For larger frequencies, absorption requires multi-particle
+collisions of higher order in the interaction, which constitutes the
+kinetic counterpart of the exponential suppression discussed above.
+Related kinetic and scattering-theory approaches have analysed two-body
+scattering between Floquet--Bloch states~\cite{bilitewski2015scattering},
+population dynamics in a Floquet realization of the Harper--Hofstadter
+model~\cite{bilitewski2015population}, the control of Floquet--Bloch
+populations by coupling to baths~\cite{dehghani2014dissipative,
+seetharam2015controlled}, and prethermal states and parametric
+instabilities of weakly interacting driven
+bosons~\cite{bukov2015prethermal, lellouch2017parametric}.
+
+\subsubsection{Regimes of heating and experimental observations.}
+The considerations above suggest a classification of heating according to
+the drive frequency. (i)~For $\Omega\gg J$, heating is exponentially slow,
+and the system first prethermalizes with respect to an effective
+Hamiltonian. (ii)~When $\Omega$ is comparable to $J$, or resonant with
+single- or few-particle excitations, absorption is fast and is well
+described by FGR with matrix elements controlled by ETH. In this regime,
+rare many-body resonances can proliferate and remove approximate energy
+conservation, as found for a strongly interacting, resonantly driven
+two-band model~\cite{bukov2016heating}. (iii)~For $\Omega\ll J$, the drive
+is slow compared with the local dynamics; in systems with a finite
+static (dc) response, $\chi''_V(\Omega)\propto\Omega$, and
+Eq.~\eqref{mr:eq:dEdt} predicts Joule-like heating proportional to
+$\Omega^2$. These regimes are not always sharply separated. Weidinger and
+Knap found, in the periodically driven $O(N)$ model, a short-time regime
+dominated by single-particle physics, an intermediate Floquet-prethermal
+regime in which absorption ceases, and a late-time thermalizing regime in
+which the absorbed energy grows algebraically in time with an exponent
+approaching $1/2$~\cite{weidinger2017floquet}. Fleckenstein and Bukov
+showed that parametrically long-lived prethermal plateaux can also form
+near isolated intermediate-to-low frequencies, with non-universal heating
+rates that may or may not follow FGR
+scaling~\cite{fleckenstein2021prethermalization}. In disordered chains,
+Rehn \emph{et al} identified, between the ergodic and localized regimes,
+an intermediate regime in which the energy density grows logarithmically
+slowly over a very large time window~\cite{rehn2016how}. Prethermal
+behaviour need not even be characterized by a well-defined
+temperature~\cite{luitz2020prethermalization}.
+
+Heating has also been studied extensively in experiments. With ultracold
+bosons in driven optical lattices, interaction-dependent heating rates
+were traced to resonant intra- and interband scattering
+processes~\cite{reitter2017interaction}, and parametric instabilities of
+weakly interacting condensates were identified through momentum-resolved
+measurements~\cite{wintersperger2020parametric}. In driven Fermi--Hubbard
+systems, the effective-Hamiltonian description was found to remain valid
+over several orders of magnitude in modulation time~\cite{messer2018floquet}.
+Experiments with ultrastrong, sign-changing amplitude modulation resolved
+the sequential formation of two prethermal plateaux and a strongly
+frequency-dependent late-time thermalization~\cite{singh2019quantifying}.
+Most directly related to the bounds discussed above, an
+exponential-in-frequency reduction of the heating rate, persisting over
+more than two orders of magnitude, was observed for bosons in one- and
+two-dimensional driven optical lattices~\cite{rubioabadal2020floquet},
+and exponentially slow heating was confirmed by nuclear magnetic resonance
+in dipolar spin chains, where additional quasi-conservation laws were
+found to persist even after the effective-Hamiltonian description breaks
+down~\cite{peng2021observation}.
+
+%-----------------------------------------------------------------------
+\subsection{Synthesis: rates, endpoints and the assumptions behind them}
+\label{mr:sec:synthesis}
+%-----------------------------------------------------------------------
+
+Table~\ref{mr:tab:approaches} summarizes the approaches discussed in this
+section. The kinetic theories predict the \emph{rate} of heating, whereas
+Floquet ETH predicts its \emph{endpoint}. The two are mutually
+consistent: the unique stationary state of the FGR master equation is the
+uniform distribution over states, which is precisely the
+infinite-temperature state of Floquet ETH, and the rates themselves are
+determined by the off-diagonal ETH function $f_V(\omega)$ evaluated at
+$\omega = \Omega$.
+
+\begin{table}[t]
+\caption{Theoretical approaches to Floquet thermalization discussed in
+Section~\ref{mr:sec:thermalization}.}
+\label{mr:tab:approaches}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.3cm}p{2.6cm}p{3.0cm}p{3.2cm}p{2.8cm}@{}}
+\toprule
+\mrrag Approach & \mrrag Degrees of freedom & \mrrag Regime of validity
+& \mrrag Main prediction & \mrrag Limitations \tabularnewline
+\midrule
+\mrrag Linear response, bare FGR~\cite{mallayya2019heating}
+& \mrrag Eigenstates of $H_0$
+& \mrrag Weak drive; ETH for $H_0$
+& \mrrag Rate $\propto g^2\Omega\chi''_V(\Omega)$; exponential approach to
+  $e_\infty$
+& \mrrag Fails when the drive dresses $H_0$ appreciably \tabularnewline
+\addlinespace
+\mrrag Floquet FGR~\cite{ikeda2021fermi, mori2022heating}
+& \mrrag Eigenstates of a local approximate $H_F$
+& \mrrag High frequency, including strong drives
+& \mrrag Heating dynamics including the prethermal regime; self-consistent
+  $\beta(t)$
+& \mrrag Requires a local $H_F$; depends on the truncation \tabularnewline
+\addlinespace
+\mrrag Floquet--Boltzmann equation~\cite{genske2015floquet}
+& \mrrag Floquet--Bloch quasiparticles
+& \mrrag Weak interactions; relaxation slow compared with $T$
+& \mrrag Band-resolved occupations and heating rates
+& \mrrag Restricted to weak coupling \tabularnewline
+\addlinespace
+\mrrag Rigorous bounds~\cite{abanin2015exponentially, mori2016rigorous,
+  kuwahara2016floquet, abanin2017effective}
+& \mrrag Local operators
+& \mrrag $\Omega\gg J$; bounded local terms
+& \mrrag Heating time $\gtrsim e^{\kappa\Omega/J}$; quasi-conserved
+  $H_{\mathrm{eff}}$
+& \mrrag Bounds rather than rates; non-optimal constants \tabularnewline
+\addlinespace
+\mrrag Floquet ETH~\cite{lazarides2014equilibrium, dalessio2014long,
+  ponte2015periodically}
+& \mrrag Floquet eigenstates
+& \mrrag Generic interacting systems without extensive conservation laws
+& \mrrag Late-time state $\mathrm{Tr}_sO/D_s$, independent of the initial
+  state
+& \mrrag No time scale; exceptions in Section~\ref{mr:sec:evasion}
+  \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+It is instructive to state explicitly the assumptions on which the
+conclusion of infinite-temperature thermalization rests, since each of the
+mechanisms discussed in Section~\ref{mr:sec:evasion} violates one of them.
+\begin{enumerate}
+\item \emph{Absence of extensive local conservation laws.} Floquet ETH
+  requires that the only conserved quantities of $U_F$ be those
+  associated with a few global symmetries. Many-body localization violates
+  this assumption by producing an extensive set of emergent quasi-local
+  integrals of motion.
+\item \emph{Connectivity of each symmetry sector.} The dynamics must be
+  able to connect any two states within a symmetry sector. Hilbert-space
+  fragmentation violates this assumption: kinetic constraints split each
+  sector into exponentially many dynamically disconnected subspaces.
+\item \emph{Genericity of the drive.} The phases accumulated during a
+  cycle must not interfere in a fine-tuned manner. Exact Floquet flat
+  bands violate this assumption: a drive whose second half precisely
+  reverses its first half yields $U_F = \mathbb{I}$, so that all
+  quasienergies are degenerate.
+\item \emph{Typicality of all eigenstates.} The strong form of Floquet ETH
+  asserts that \emph{every} Floquet eigenstate is thermal. Floquet quantum
+  many-body scars violate this assumption through a small number of
+  atypical eigenstates embedded in an otherwise thermal spectrum.
+\end{enumerate}
+Whether such a violation protects a given experiment depends on the
+initial state, on the observable and on the time scale of interest. These
+three considerations organize the following section.
+
+%=======================================================================
+\section{Routes to evade Floquet heating}
+\label{mr:sec:evasion}
+%=======================================================================
+
+Section~\ref{mr:sec:thermalization} established that a generic interacting
+system subject to a periodic drive heats to infinite temperature, and it
+identified the assumptions on which this conclusion rests. We now discuss
+four mechanisms that violate these assumptions in isolated systems:
+many-body localization, Hilbert-space fragmentation, Floquet flat bands
+and quantum many-body scars. (A conceptually distinct route, coupling to
+an environment that removes the absorbed energy, is reviewed in
+Ref.~\cite{mori2023floquet}.) For each mechanism we address three
+questions, which provide a common language for comparing them:
+\begin{enumerate}
+\item What restriction on the dynamics prevents heating?
+\item Which initial states benefit from this restriction?
+\item Which observable demonstrates that a memory of the initial state
+  survives?
+\end{enumerate}
+A fourth question, which recurs throughout, concerns the lifetime of the
+protection: some mechanisms are, at least in principle, permanent,
+whereas others operate only within a long but finite prethermal window.
+Table~\ref{mr:tab:mechanisms} at the end of this section collects the
+answers.
+
+%-----------------------------------------------------------------------
+\subsection{Many-body localization}
+\label{mr:sec:mbl}
+%-----------------------------------------------------------------------
+
+\subsubsection{Static many-body localization in brief.}
+Many-body localization (MBL) is the persistence of Anderson localization
+in the presence of interactions~\cite{gornyi2005interacting,
+basko2006metal}. Its paradigmatic model is the spin-$1/2$ Heisenberg
+chain in a random field,
+\begin{equation}
+  H_0 = \sum_i\left[J\left(S^x_iS^x_{i+1}+S^y_iS^y_{i+1}\right)
+  + J_zS^z_iS^z_{i+1} + h_iS^z_i\right],
+  \qquad h_i\in[-W,W],
+  \label{mr:eq:xxz}
+\end{equation}
+which a Jordan--Wigner transformation maps onto interacting spinless
+fermions in a random potential. Numerical studies found that, for
+sufficiently strong disorder $W$, the eigenstates of such models violate
+ETH~\cite{oganesyan2007localization, znidaric2008many, pal2010many}, and
+Imbrie proved MBL for a related spin chain under a physically reasonable
+assumption on level statistics~\cite{imbrie2016many}. The phenomenology of
+the fully MBL regime is captured by an extensive set of quasi-local
+integrals of motion, often called l-bits~\cite{serbyn2013local,
+huse2014phenomenology}. These are dressed versions $\tau^z_i$ of the
+physical spins $S^z_i$, related to them by a quasi-local unitary
+transformation, in terms of which the Hamiltonian takes the form
+\begin{equation}
+  H_0 = \sum_i\tilde{h}_i\tau^z_i + \sum_{i<j}J_{ij}\tau^z_i\tau^z_j
+  + \sum_{i<j<k}J_{ijk}\tau^z_i\tau^z_j\tau^z_k + \cdots,
+  \qquad J_{ij}\sim J_0\,e^{-|i-j|/\xi},
+  \label{mr:eq:lbits}
+\end{equation}
+with couplings that decay exponentially with distance on a length scale
+$\xi$. Since every eigenstate is labelled by the eigenvalues of all the
+$\tau^z_i$, and the $\tau^z_i$ are close to single-site operators,
+eigenstates obey an area law for entanglement~\cite{bauer2013area}, the
+level statistics is Poissonian, and local observables retain a non-zero
+overlap with the conserved l-bits, so that a memory of local initial
+conditions survives indefinitely. Entanglement nevertheless grows after a
+quench from a product state, because the exponentially decaying
+interactions $J_{ij}$ dephase distant l-bits on time scales
+$t\sim J_0^{-1}e^{|i-j|/\xi}$. The half-chain entanglement entropy
+therefore grows logarithmically, $S(t)\propto\xi\ln(J_0t)$, without bound
+in an infinite system~\cite{bardarson2012unbounded,
+serbyn2013universal}, and it saturates in a finite system at an extensive
+value smaller than the thermal one. This slow growth distinguishes MBL
+from Anderson localization, for which entanglement saturates rapidly.
+Experimental signatures of MBL were reported for interacting fermions in a
+quasi-random optical lattice, through the persistence of an initially
+imprinted density imbalance~\cite{schreiber2015observation}. Reviews of
+the field include Refs.~\cite{nandkishore2015many, abanin2019colloquium,
+sierant2025many}.
+
+The asymptotic stability of MBL remains under active investigation. Rare
+thermal regions can, in principle, destabilize localization through an
+``avalanche'' mechanism~\cite{deroeck2017stability}; finite-size numerics
+have been argued to be compatible with eventual thermalization at disorder
+strengths previously thought to be localizing~\cite{suntajs2020quantum};
+and more recent work suggests that the transition, if it exists, lies at
+substantially stronger disorder than earlier estimates, with an
+intervening prethermal MBL regime in which the phenomenology above holds
+over very long times~\cite{morningstar2022avalanches,
+long2023phenomenology, sierant2025many}. For the purposes of this review,
+the relevant point is that, at strong disorder in one dimension, the l-bit
+phenomenology describes the dynamics on all experimentally accessible
+time scales.
+
+\subsubsection{Floquet many-body localization.}
+Now let the disordered chain be driven, $H(t) = H_0 + V(t)$. In the
+language of Section~\ref{mr:sec:thermalization}, heating requires that the
+drive connect states of different energy density. For an ergodic system,
+the drive succeeds in doing so. Ponte, Chandran, Papi\'c and Abanin showed,
+for a protocol in which the Hamiltonian is switched periodically between
+two operators, that the eigenvalue problem of $U_F$ maps onto an effective
+hopping problem in energy space, that ergodic systems always delocalize in
+energy space and heat to infinite temperature, and that MBL systems with
+quenched disorder can remain localized at finite energy
+density~\cite{ponte2015periodically}.
+
+Ponte, Papi\'c, Huveneers and Abanin then characterized the driven MBL
+phase through the properties of individual Floquet
+eigenstates~\cite{ponte2015many}. In disordered chains with periodic
+time-dependent Hamiltonians, they identified two distinct phases: an MBL
+phase, in which almost all Floquet eigenstates have area-law entanglement
+and violate Floquet ETH, and a delocalized phase, in which Floquet
+eigenstates have volume-law entanglement and obey Floquet ETH. The MBL
+phase exhibits logarithmic growth of entanglement after a quench from a
+product state, and its properties are explained by an extensive set of
+emergent local integrals of motion of the Floquet operator itself,
+\begin{equation}
+  U_F = \exp\!\Big[-iT\Big(\sum_i\tilde{h}'_i\tilde{\tau}^z_i
+  + \sum_{i<j}\tilde{J}'_{ij}\tilde{\tau}^z_i\tilde{\tau}^z_j
+  + \cdots\Big)\Big],
+  \label{mr:eq:floquetlbits}
+\end{equation}
+with quasi-local Floquet l-bits $\tilde{\tau}^z_i$. Their numerical data
+suggested a direct transition between the two phases, and their central
+conclusion was that MBL is not destroyed by sufficiently weak periodic
+driving. Two distinct measurements underlie this conclusion and should not
+be conflated. The area law is a property of individual Floquet
+eigenstates, accessed through exact diagonalization. The logarithmic
+growth of entanglement is a dynamical property of a product initial
+state, which is a superposition of exponentially many Floquet eigenstates;
+it arises from the dephasing generated by the couplings
+$\tilde{J}'_{ij}$ in Eq.~\eqref{mr:eq:floquetlbits}. Both distinguish the
+Floquet-MBL phase from the delocalized phase, in which eigenstates obey a
+volume law and entanglement grows rapidly to the Page value.
+
+Abanin, De Roeck and Huveneers developed a theory of driven MBL systems
+that sharpens these conclusions~\cite{abanin2016theory}. At sufficiently
+high frequency, a sequence of canonical transformations removes the time
+dependence and represents $U_F$ as the exponential of a quasi-local
+effective Hamiltonian that is itself fully MBL, as in
+Eq.~\eqref{mr:eq:floquetlbits}. For smooth drives, the theory can be
+refined by estimating the probability of Landau--Zener transitions at
+many-body level crossings. In all cases, delocalization is expected at
+sufficiently low frequency. A heuristic argument conveys why. A local
+drive can rearrange a cluster of $\ell$ l-bits only through a matrix
+element that decreases as $e^{-\ell/\xi}$, and the transition must bridge
+an energy mismatch of order $\ell W$ with an integer number of drive
+quanta. When $\Omega$ greatly exceeds the local energy scale,
+single-l-bit resonances are absent, and the multi-l-bit resonances that
+remain are rare and have exponentially small matrix elements; they do not
+proliferate, and localization survives. As $\Omega$ decreases, resonances
+involving small clusters become available everywhere, proliferate, and act
+as a local bath that delocalizes the system. Lazarides, Das and Moessner
+showed that a mobility edge anywhere in the many-body spectrum suffices to
+cause delocalization for any driving strength and frequency, because the
+drive mixes all energy densities and thereby couples localized states to
+delocalized ones; by contrast, a fully localized system undergoes a
+delocalization transition at a finite frequency~\cite{lazarides2015fate}.
+
+The approach to this transition and the nature of energy absorption have
+been studied in detail. Rehn \emph{et al} identified characteristic
+fingerprints of the Floquet-ETH and Floquet-MBL regimes in the real-time
+energy absorption of a disordered spin chain~\cite{rehn2016how}.
+Gopalakrishnan, Knap and Demler showed that, when the drive amplitude is
+much smaller than the frequency, the effective heating rate of an MBL
+system is given by linear response with a coefficient proportional to the
+optical conductivity, whereas in the opposite limit the response is
+non-linear and the heating rate is a non-trivial power law of
+time~\cite{gopalakrishnan2016regimes}. Zhang, Khemani and Huse introduced
+a Floquet model of the MBL transition that has since served as a
+convenient numerical laboratory~\cite{zhang2016floquet}. Experimentally,
+Bordia \emph{et al} drove interacting fermions in a one-dimensional
+quasi-disordered optical lattice and monitored the remains of an
+imprinted density pattern; they identified a localized phase at high
+drive frequencies and an ergodic phase at low frequencies, separated by a
+dynamical transition that depends on both the frequency and the strength
+of the drive~\cite{bordia2017periodically}.
+
+\subsubsection{Diagnostics and outlook.}
+In terms of the three questions posed at the beginning of this section,
+Floquet MBL restricts the dynamics through an extensive set of
+quasi-local integrals of motion of $U_F$. Essentially \emph{all} initial
+product states benefit, since every such state has a non-zero overlap
+with the conserved l-bits. Memory is demonstrated by a stroboscopic local
+observable, such as a density imbalance $\mathcal{I}(nT)$ or an
+autocorrelation function $\langle\sigma^z_i(nT)\sigma^z_i(0)\rangle$,
+that saturates to a non-zero value instead of decaying to its
+infinite-temperature value. Complementary diagnostics are Poissonian
+quasienergy statistics ($\langle r\rangle\simeq0.386$), area-law
+entanglement of Floquet eigenstates, and logarithmic rather than linear
+growth of entanglement after a quench. Floquet MBL also plays a
+conceptual role that extends beyond the avoidance of heating: because its
+Floquet eigenstates are not featureless, they can exhibit forms of order
+that are forbidden in thermal states, including spontaneously broken
+discrete time-translation symmetry~\cite{khemani2016phase,
+else2016floquet, khemani2019brief, else2020discrete}. These discrete time
+crystals are discussed in detail later in this review. The main
+limitations of the mechanism are the requirement of strong disorder, its
+restriction to one-dimensional systems with short-range interactions, and
+the unresolved questions concerning the asymptotic stability of MBL
+summarized above.
+
+%-----------------------------------------------------------------------
+\subsection{Hilbert-space fragmentation}
+\label{mr:sec:hsf}
+%-----------------------------------------------------------------------
+
+\subsubsection{Concepts.}
+Conventional symmetries split the Hilbert space into a number of sectors
+that grows at most polynomially with system size. Hilbert-space
+fragmentation (HSF) refers to the situation in which, even after all such
+symmetries have been resolved, the Hamiltonian decomposes into a number of
+dynamically disconnected subspaces that grows exponentially with
+$L$~\cite{sala2020ergodicity, khemani2020localization,
+moudgalya2022quantum}. The natural objects are the Krylov subspaces
+\begin{equation}
+  \mathcal{K}(H,|\psi_0\rangle) = \mathrm{span}\left\{|\psi_0\rangle,\,
+  H|\psi_0\rangle,\, H^2|\psi_0\rangle,\,\ldots\right\},
+  \label{mr:eq:krylov}
+\end{equation}
+generated by the repeated action of the Hamiltonian on a product state
+$|\psi_0\rangle$. In a fragmented system, $\mathcal{K}$ is exponentially
+smaller than the symmetry sector to which $|\psi_0\rangle$ belongs, and
+the dynamics starting from $|\psi_0\rangle$ is confined to $\mathcal{K}$
+at all times. Fragmentation is called strong if the dimension of the
+largest Krylov subspace is an exponentially small fraction of the
+dimension of its symmetry sector, so that typical product states do not
+thermalize with respect to the sector, and weak if the largest subspace
+dominates the sector, so that typical states thermalize but exponentially
+many atypical states do not~\cite{sala2020ergodicity,
+khemani2020localization}. When the disconnected subspaces are spanned by
+product states, the fragmentation is called classical; quantum
+fragmentation, in which the subspaces are spanned only by entangled
+states, can also occur. Moudgalya and Motrunich gave a unifying
+definition in terms of commutant algebras, i.e.\ the algebras of
+operators that commute with every local term of a family of Hamiltonians:
+conventional symmetries correspond to commutants whose dimension grows
+polynomially with $L$, whereas fragmentation corresponds to commutants
+whose dimension grows exponentially~\cite{moudgalya2022hilbert}.
+
+Fragmentation arises naturally from kinetic constraints. Prominent
+examples include models that conserve both a charge and its dipole
+moment~\cite{pai2019localization, sala2020ergodicity,
+khemani2020localization}, in which an isolated particle cannot move
+without emitting or absorbing dipoles; models with strict
+confinement~\cite{yang2020hilbert}; strongly interacting chains in which
+the large interaction energy enforces an emergent conservation
+law~\cite{detomasi2019dynamics}; minimal models with local
+constraints~\cite{mukherjee2021minimal}; and the transverse-field Ising
+model in two dimensions, in which the Hilbert space shatters up to a
+prethermal time scale~\cite{hart2022hilbert}. In tilted lattices, a large
+linear potential effectively enforces dipole conservation, and
+non-ergodic dynamics due to kinetic constraints has been observed with
+ultracold fermions in strongly tilted Fermi--Hubbard
+chains~\cite{scherg2021observing, kohlert2023exploring}. Strong
+fragmentation is often accompanied by an exponentially large number of
+frozen states, which are annihilated by every allowed hopping process and
+therefore do not evolve at all; these represent the extreme form of
+memory retention. Within a Krylov subspace, the dynamics is frequently
+ergodic, a situation termed Krylov-restricted
+thermalization~\cite{moudgalya2021thermalization}; the late-time values of
+local observables then approach averages over the fragment rather than
+over the symmetry sector.
+
+Two diagnostics follow directly. First, the entanglement entropy of a
+state that thermalizes within a fragment of dimension $D_{\mathcal{K}}$
+saturates near the Page value of that fragment, which is smaller than the
+Page value of the full sector. Second, the infinite-temperature
+autocorrelation function $C(t) = \mathrm{Tr}_s[O(t)O]/D_s$ of a
+traceless observable is bounded from below at late times by Mazur's
+inequality~\cite{mazur1969non}, applied to the projectors
+$P_{\mathcal{K}}$ onto the fragments, which are mutually orthogonal and
+conserved:
+\begin{equation}
+  \lim_{\tau\to\infty}\frac{1}{\tau}\int_0^\tau C(t)\,\mathrm{d}t
+  \;\ge\; \sum_{\mathcal{K}}
+  \frac{\left(\mathrm{Tr}_s[O P_{\mathcal{K}}]\right)^2}{D_s\,D_{\mathcal{K}}} .
+  \label{mr:eq:mazur}
+\end{equation}
+For strong fragmentation, the right-hand side remains finite in the
+thermodynamic limit, so that $C(t)$ does not decay to zero.
+
+\subsubsection{Prethermal fragmentation in a driven fermionic chain.}
+All the examples above concern time-independent Hamiltonians. Ghosh, Paul
+and Sengupta showed that HSF can also be generated by a periodic
+drive~\cite{ghosh2023prethermal}. They considered spinless fermions on a
+chain with nearest-neighbour hopping and density--density interactions,
+$H(t) = H_0(t) + H_1$, with
+\begin{equation}
+  H_0(t) = V(t)\sum_j n_jn_{j+1},
+  \qquad
+  H_1 = \sum_j\left[-J\left(c^\dagger_jc_{j+1}+\mathrm{h.c.}\right)
+  + n_j\left(V_0n_{j+1}+V_2n_{j+2}\right)\right],
+  \label{mr:eq:ghoshH}
+\end{equation}
+where $c_j$ annihilates a fermion on site $j$ and $n_j = c^\dagger_jc_j$.
+Only the nearest-neighbour interaction is driven, either as
+$V(t) = V_1\cos(\omega_Dt)$ or by a square pulse with $V(t) = -V_1$ for
+$t\le T/2$ and $V(t) = +V_1$ for $t>T/2$, and the drive amplitude is
+large, $V_1\gg V_0, V_2, J$. Because the amplitude is large, the
+appropriate expansion is not the high-frequency Magnus expansion but a
+Floquet perturbation theory in $J/V_1$: the evolution generated by
+$H_0(t)$ is treated exactly, and $H_1$ perturbatively. To first order,
+this procedure yields the Floquet Hamiltonian
+\begin{equation}
+  H_F^{(1)} = \sum_j n_j\left(V_0n_{j+1}+V_2n_{j+2}\right)
+  - J\sum_j\left\{\left[\left(1-A_j^2\right)+f(\gamma_0)A_j^2\right]
+  c^\dagger_jc_{j+1}+\mathrm{h.c.}\right\},
+  \label{mr:eq:ghoshHF}
+\end{equation}
+where $A_j = n_{j+2}-n_{j-1}$ and $\gamma_0 = V_1T/4$. The function
+$f(\gamma_0)$ depends on the protocol: $f = \mathcal{J}_0(2\gamma_0/\pi)$
+for the cosine drive and $f = (\sin\gamma_0/\gamma_0)\,e^{i\gamma_0A_j}$
+for the square pulse.
+
+The physical content of Eq.~\eqref{mr:eq:ghoshHF} is transparent. A hop
+between sites $j$ and $j+1$ changes the number of occupied
+nearest-neighbour bonds by $\pm1$ if $A_j = \pm1$, and leaves it unchanged
+if $A_j = 0$. Hops of the first kind change the large driven interaction
+energy, and the phases they accumulate during a cycle renormalize their
+amplitude by $f(\gamma_0)$; hops of the second kind are unaffected. At the
+special frequencies at which $f(\gamma_0) = 0$, namely
+\begin{equation}
+  \omega^*_m = \frac{V_1}{\zeta_m}\ \ \text{(cosine protocol)},
+  \qquad
+  \omega^*_m = \frac{V_1}{2m}\ \ \text{(square-pulse protocol)},
+  \label{mr:eq:ghoshfreq}
+\end{equation}
+where $m$ is a positive integer and $\zeta_m$ is the $m$th zero of
+$\mathcal{J}_0$, the hops that change the number of bonds interfere
+destructively over a cycle and drop out. The resulting constrained-hopping
+model conserves, in addition to the particle number, the number of
+occupied nearest-neighbour bonds $N_d = \sum_jn_jn_{j+1}$ and its
+staggered counterpart $N_d' = \sum_j(-1)^jn_jn_{j+1}$, and it exhibits
+strong HSF, with an exponentially large number of fragments that includes
+an exponentially large number of frozen states. Higher-order terms of the
+Floquet Hamiltonian, which break the constraint, are suppressed by at
+least a factor $J/V_1$, so that fragmentation governs the dynamics over a
+long prethermal window whose duration grows with $V_1$. The authors
+identified this as the first realization of HSF in an out-of-equilibrium
+system.
+
+The numerical diagnostics illustrate the general discussion above.
+Starting from a random Fock state, the half-chain entanglement entropy
+$S(nT)$ saturates, away from $\omega^*_m$, to the symmetry-resolved Page
+value $S_p$ expected for an ergodic driven system. At $\omega_D=\omega^*_m$
+and large $V_1$, by contrast, $S(nT)$ saturates to the Page value $S_{pf}$
+of the fragment of $H_F^{(1)}$ to which the initial state belongs, and it
+remains there over a long range of $n$. Figure~1(a) of
+Ref.~\cite{ghosh2023prethermal} displays this behaviour for a chain of
+$L = 16$ sites, in which the largest fragment has dimension 1008 and
+$S_{pf}\simeq0.8\,S_p$; initial states in smaller fragments saturate
+correspondingly lower. The density autocorrelation function
+$C_j(nT) = \langle\psi_0|(n_j(nT)-\tfrac12)(n_j(0)-\tfrac12)|\psi_0\rangle$,
+computed for random infinite-temperature initial states, does not decay to
+its ETH value at $\omega^*_m$ beyond a critical drive amplitude, but
+saturates to a finite value above the Mazur bound~\eqref{mr:eq:mazur}.
+Equal-time correlation functions measured from frozen states remain close
+to their initial values, since their dynamics arises solely from the
+higher-order terms, and the $\mathbb{Z}_2$ state $|0101\cdots\rangle$
+exhibits distinctive oscillatory dynamics confined to a small set of
+configurations. Away from $\omega^*_m$, all these quantities thermalize. A
+follow-up study showed that prethermal strong HSF occurs for a large class
+of experimentally relevant drive protocols and persists away from half
+filling, provided an alternative derivation that exposes the
+nested-commutator structure of the higher-order terms, and proposed the
+periodic unscrambling of density--density out-of-time-ordered correlators
+at the special frequencies as an experimental marker of
+fragmentation~\cite{ghosh2024signatures}.
+
+\subsubsection{Interference as a general mechanism.}
+The driven fermionic chain illustrates a general principle: at special
+frequencies, the many-body amplitudes accumulated along different quantum
+trajectories within a cycle can interfere destructively and remove entire
+classes of processes from the leading-order Floquet Hamiltonian. Ghosh,
+Paul, Sengupta and Vidmar elevated this observation into a paradigm for
+generating prethermal kinetic constraints in Floquet
+systems~\cite{ghosh2025destructive}. Depending on which processes are
+suppressed, the resulting constraint may or may not be associated with an
+emergent global conservation law; constraints without such a conservation
+law have no mechanism of generation in time-independent settings. As an
+example, they constructed a one-dimensional interacting spin model that
+exhibits strong HSF with or without conservation of the dipole moment,
+depending on the drive frequency, and in which suitable initial states
+keep quantum information spatially localized. Related studies have
+demonstrated Floquet engineering of HSF in Stark
+lattices~\cite{zhang2024floquet} and prethermal strong and weak HSF at
+distinct families of special frequencies in a driven spin-one chain, a
+model that also hosts Floquet scars at high frequency~\cite{ghosh2026floquet}.
+These works share a structure with the much older phenomena of dynamical
+localization and coherent destruction of tunnelling discussed in
+Section~\ref{mr:sec:flat}, but they act on correlated many-body processes
+rather than on single-particle hopping.
+
+In terms of the three questions, HSF restricts the dynamics by splitting
+each symmetry sector into exponentially many Krylov subspaces of the
+leading-order Floquet Hamiltonian. Initial states that belong to small
+fragments, and frozen states in particular, benefit most, whereas typical
+states in the largest fragment thermalize within it. Memory is
+demonstrated by the saturation of entanglement at the Page value of the
+fragment, by autocorrelation functions that remain above the Mazur bound,
+and by fragment-dependent long-time values of local observables. The
+protection is prethermal: higher-order terms in $J/V_1$ eventually
+reconnect the fragments, and the duration of the prethermal window grows
+with the drive amplitude~\cite{ghosh2023prethermal}.
+
+%-----------------------------------------------------------------------
+\subsection{Floquet flat bands}
+\label{mr:sec:flat}
+%-----------------------------------------------------------------------
+
+\subsubsection{Single-particle background and dynamical freezing.}
+The idea that a periodic drive can suppress dynamics through interference
+has a long history. Dunlap and Kenkre showed that a charged particle on a
+tight-binding lattice subject to an alternating electric field
+$E\cos(\Omega t)$ acquires an effective hopping amplitude
+$J\mathcal{J}_0(eEa/\Omega)$, which vanishes at the zeros of the Bessel
+function; at these points the band becomes flat and the particle is
+dynamically localized~\cite{dunlap1986dynamic}. Grossmann \emph{et al}
+found the analogous coherent destruction of tunnelling in a driven double
+well~\cite{grossmann1991coherent}, and the renormalization of tunnelling
+by periodic driving has been observed with Bose--Einstein condensates in
+shaken optical lattices~\cite{lignier2007dynamical,
+eckardt2017colloquium}. This notion of dynamical localization, a band
+collapse in real space, should be distinguished from the localization in
+momentum space exhibited by the quantum kicked rotor~\cite{fishman1982chaos}.
+In a single-particle problem, a flat Floquet band implies that wave
+packets do not spread and that the stroboscopic dynamics is frozen. In an
+interacting many-body system, however, a hopping amplitude that vanishes
+at leading order does not generally imply a flat many-body quasienergy
+spectrum, because higher-order and interaction-induced processes survive.
+
+The many-body analogue of a flat band is a Floquet operator whose
+quasienergies are all equal modulo $\Omega$, so that $U_F$ is proportional
+to the identity. Every state then returns to itself after each cycle, up to
+a global phase, and the stroboscopic dynamics is completely frozen. This
+is the most extreme violation of Floquet ETH conceivable: instead of
+spreading uniformly over the Floquet--Brillouin zone, with a bandwidth
+equal to $\Omega$, the entire quasienergy spectrum collapses onto a single
+point.
+
+Less extreme, but closely related, are the dynamical-freezing phenomena
+discovered by Das, in which the response of periodically driven integrable
+spin systems freezes almost completely at specific combinations of drive
+amplitude and frequency, owing to the coherent suppression of the dynamics
+of the many-body modes~\cite{das2010exotic}. Haldar \emph{et al}
+generalized dynamical freezing to strongly driven, interacting,
+non-integrable systems~\cite{haldar2021dynamical}. They uncovered points in
+the space of drive parameters at which an almost exact, emergent local
+conservation law prevents ergodic heating from any generic initial state;
+at large frequency, the emergent conservation law is captured by a
+strong-drive Magnus expansion in a moving frame, while a real-time
+perturbation theory describes the resonances at which the conservation
+law breaks down and heating becomes unbounded. Subsequent numerical work
+in the thermodynamic limit found that such approximate but stable emergent
+conservation laws can keep the entanglement-entropy density of an infinite
+subsystem at zero over several decades of time, and introduced a
+``strongly driven ensemble'' that incorporates them~\cite{haldar2024dynamical}.
+Exact and emergent conservation laws in Floquet matter are reviewed in
+Ref.~\cite{haldar2022statistical}. In collective spin systems,
+counterdiabatic driving has been shown to produce approximate stroboscopic
+freezing and persistent entanglement oscillations in the periodically
+driven Lipkin--Meshkov--Glick model~\cite{gangopadhay2025counterdiabatic}.
+
+\subsubsection{Exact Floquet flat bands from two-rate drives.}
+Banerjee, Choudhury and Sengupta identified a mechanism that produces an
+\emph{exact} many-body Floquet flat band in a large class of interacting,
+non-integrable systems~\cite{banerjee2025exact}. They considered a drive
+with two rates,
+\begin{equation}
+  H(t) = \lambda_1(t)\,O_1 + \lambda_2(t)\,O_2,
+  \qquad [O_1,O_2]\neq0,
+  \label{mr:eq:tworate}
+\end{equation}
+where $O_1$ and $O_2$ are generic many-body operators and
+$\lambda_{1,2}(t)$ are periodic functions with frequencies $\Omega_1$ and
+$\Omega_2 = \nu\Omega_1$. For integer $\nu$, the drive has period
+$T_1 = 2\pi/\Omega_1$. Suppose that the protocol possesses turning points
+$t = \beta_jT_1$ such that, about the midpoint $\alpha_jT_1$ of each
+interval between successive turning points, the Hamiltonian is
+antisymmetric:
+\begin{equation}
+  H(\alpha_jT_1+t') = -H(\alpha_jT_1-t')
+  \qquad\text{for } 0\le t'\le(\beta_{j+1}-\beta_j)T_1/2 .
+  \label{mr:eq:antisym}
+\end{equation}
+Writing the evolution operator over each interval as a time-ordered
+product and using Eq.~\eqref{mr:eq:antisym}, one finds that the evolution
+over the second half of the interval is the exact Hermitian conjugate of
+the evolution over the first half:
+\begin{equation}
+  U(\alpha_jT_1+\tau,\,\alpha_jT_1)
+  = \left[U(\alpha_jT_1,\,\alpha_jT_1-\tau)\right]^\dagger .
+  \label{mr:eq:echo}
+\end{equation}
+Indeed, each infinitesimal factor $e^{-iH(\alpha_jT_1+t')\,\mathrm{d}t}$
+of the second half equals $e^{+iH(\alpha_jT_1-t')\,\mathrm{d}t}$, and
+these factors appear in the reverse of the order in which their
+counterparts $e^{-iH(\alpha_jT_1-t')\,\mathrm{d}t}$ appear in the first
+half. The evolution over each interval is therefore the identity, and so
+is the evolution over a full period: $U(T_1,0) = \mathbb{I}$. All
+quasienergies vanish, and the Floquet spectrum is exactly flat for any
+$\Omega_1$, independently of the operators $O_1$ and $O_2$, of the
+strength of the interactions, and of the system size. Physically, the
+drive implements a perfect many-body echo within each cycle: the
+micromotion carries the system far from its initial state, but the second
+half of each interval coherently reverses the first. Such flat bands have
+no analogue for single-rate protocols.
+
+The antisymmetry condition is met by natural protocols. For the cosine
+drive $\lambda_1(t) = \lambda_0\cos(\Omega_1t)$,
+$\lambda_2(t) = w_0 + w_1\cos(\nu\Omega_1t)$, it holds with $w_0 = 0$
+whenever $\nu = 2p+1$ is odd, with midpoints at $t = T_1/4$ and
+$t = 3T_1/4$; a two-rate square-pulse protocol with odd $\nu$ and $w_0=0$
+behaves analogously. The offset $w_0$ thus tunes the distance from the
+flat-band point. Banerjee \emph{et al} studied a Rydberg-atom chain in the
+PXP limit~\cite{fendley2004competing, lesanovsky2012interacting,
+turner2018weak},
+\begin{equation}
+  H_R(t) = \lambda_1(t)\sum_j\sigma^z_j + \lambda_2(t)\sum_j\tilde{\sigma}^x_j,
+  \qquad
+  \tilde{\sigma}^x_j = P_{j-1}\sigma^x_jP_{j+1},
+  \quad P_j = \frac{1-\sigma^z_j}{2},
+  \label{mr:eq:pxp}
+\end{equation}
+in which a spin can flip only if both of its neighbours are in the ground
+state (the Rydberg blockade); $\lambda_1$ plays the role of a detuning and
+$\lambda_2$ that of a Rabi frequency. They worked in a non-perturbative
+regime, $\lambda_0 = w_1$, in which the corresponding single-rate protocol
+heats rapidly and has a Floquet bandwidth $\Lambda_F\simeq\Omega_1$, as
+predicted by Floquet ETH. For the two-rate protocol with $w_0 = 0$, the
+bandwidth vanishes and the distribution of quasienergies collapses to a
+delta function. For small non-zero $w_0$, the bandwidth satisfies
+$\Lambda_F<\Omega_1$ over a wide range of frequencies, and the
+distribution of quasienergies is approximately Gaussian about zero, with
+a width that grows linearly with $w_0$; for the system sizes and
+frequencies studied, it never approaches the uniform distribution
+predicted by ETH. Correspondingly, heating is suppressed up to very long
+times, which yields a prethermal regime.
+
+Several diagnostics quantify the proximity to the flat band. The most
+direct are the Floquet bandwidth $\Lambda_F$ and the distribution of
+quasienergies over the Floquet--Brillouin zone, whose uniformity is a
+hallmark of Floquet ETH. The spectral form factor~\eqref{mr:eq:sff}
+provides a dynamical counterpart: at early times
+$K(nT_1)\simeq1-c_0(nT_1\Lambda_F)^2$, with $c_0$ a non-universal
+constant, so that the time $t_{\mathrm{dip}}$ at which $K$ reaches its
+first dip scales as $1/\Lambda_F$ and grows as the flat-band point is
+approached. Near the flat band, the half-chain entanglement entropy grows
+only slowly and correlation functions remain far from their
+infinite-temperature values, while within each cycle the fidelity and
+the entanglement entropy display the coherent reversal of excitations
+characteristic of an echo.
+
+A simple bound makes the connection between bandwidth and stroboscopic
+dynamics explicit. If all quasienergies lie within an interval of width
+$\Lambda_F<\Omega$, the branch of $H_F = (i/T)\ln U_F$ may be chosen such
+that its spectrum lies in $[-\Lambda_F/2,\Lambda_F/2]$. Then, for any
+observable $O$,
+\begin{equation}
+  \left|\langle O(nT)\rangle-\langle O(0)\rangle\right|
+  \le nT\,\big\|[H_F,O]\big\|
+  \le nT\,\Lambda_F\,\|O\| ,
+  \label{mr:eq:bound}
+\end{equation}
+so that no stroboscopic dynamics can occur on times shorter than
+$1/\Lambda_F$. Because $\Lambda_F$ is a many-body bandwidth, which away
+from the flat-band point typically scales with system size, a more
+physical estimate for local observables follows from the local energy
+scale of $H_F$. Near the flat-band point, first-order perturbation theory
+in $w_0$ about the exact echo gives
+\begin{equation}
+  H_F \simeq \frac{w_0}{T_1}\int_0^{T_1}U_0^\dagger(t)\,O_2\,U_0(t)\,\mathrm{d}t ,
+  \label{mr:eq:HFnearflat}
+\end{equation}
+where $U_0(t)$ is the evolution operator at $w_0 = 0$, which satisfies
+$U_0(T_1) = \mathbb{I}$. Since $U_0(t)$ describes evolution under a local
+Hamiltonian for a finite time, Eq.~\eqref{mr:eq:HFnearflat} is a sum of
+quasi-local terms whose strength is proportional to $w_0$. Heuristically,
+the stroboscopic dynamics is therefore slowed down by a factor of order
+$w_0/\lambda_0$, consistent with the observed growth of $t_{\mathrm{dip}}$
+as $w_0\to0$.
+
+In terms of the three questions, the two-rate mechanism restricts the
+dynamics by exact destructive interference, which forces
+$U_F = \mathbb{I}$ at the flat-band point. At that point \emph{every}
+initial state is protected stroboscopically, and near it the protection
+extends over a prethermal window whose duration grows as $w_0\to0$. Memory
+is demonstrated by the Floquet bandwidth and the distribution of
+quasienergies, by the delayed dip of the spectral form factor, and by the
+slow growth of entanglement. Unlike MBL, the mechanism requires neither
+disorder nor special initial states; unlike HSF and scars, it does not
+rely on a particular Hilbert-space structure of the underlying
+Hamiltonian. Its price is fine-tuning of the temporal profile of the
+drive: deviations from the antisymmetry~\eqref{mr:eq:antisym}, whether
+through a non-zero offset, timing errors or noise, restore a finite
+bandwidth. The construction has been extended to two-rate random and
+quasiperiodic protocols~\cite{ghosh2025heating}, which connect to the
+drives beyond the Floquet paradigm discussed later in this review.
+
+%-----------------------------------------------------------------------
+\subsection{Quantum many-body scars}
+\label{mr:sec:scars}
+%-----------------------------------------------------------------------
+
+\subsubsection{Static scars.}
+Quantum many-body scars are atypical, non-thermal eigenstates embedded in
+an otherwise thermal spectrum~\cite{serbyn2021quantum,
+moudgalya2022quantum, chandran2023quantum}. Their discovery was prompted
+by an experiment on a chain of 51 Rydberg atoms~\cite{bernien2017probing}.
+In the regime of strong nearest-neighbour Rydberg blockade, this system is
+described by the PXP model,
+$H_{\mathrm{PXP}} = \Omega_R\sum_jP_{j-1}\sigma^x_jP_{j+1}$, with
+$\Omega_R$ the Rabi frequency~\cite{fendley2004competing,
+lesanovsky2012interacting}. After a quench from the charge-density-wave
+state $|\mathbb{Z}_2\rangle = |{\uparrow}{\downarrow}{\uparrow}{\downarrow}\cdots\rangle$,
+the experiment revealed persistent oscillations of local observables,
+whereas other simple initial states thermalized rapidly. Turner \emph{et
+al} traced these revivals to a set of special eigenstates, approximately
+equally spaced in energy, that have anomalously large overlap with
+$|\mathbb{Z}_2\rangle$ and anomalously low entanglement
+entropy~\cite{turner2018weak, turner2018quantum}, and they introduced the
+term quantum many-body scars by analogy with the scars of unstable
+periodic orbits in single-particle quantum chaos~\cite{heller1984bound}.
+Because the number of scar states grows only polynomially with $L$, they
+constitute a vanishing fraction of the spectrum: scars violate the strong
+form of ETH, according to which every eigenstate is thermal, but not its
+weak form, according to which almost all eigenstates are. Typical initial
+states therefore thermalize, and only states with a large overlap with the
+scar subspace, such as $|\mathbb{Z}_2\rangle$, display long-lived coherent
+dynamics.
+
+Several mechanisms produce scars. In exactly solvable examples, scar
+states form towers generated by a raising operator $Q^\dagger$ that obeys
+a restricted spectrum-generating algebra,
+$\big([H,Q^\dagger]-\omega Q^\dagger\big)\mathcal{W} = 0$ on a subspace
+$\mathcal{W}$, so that the states $(Q^\dagger)^n|\psi_0\rangle$ are
+equally spaced in energy and any superposition of them revives perfectly
+with period $2\pi/\omega$~\cite{moudgalya2018exact, schecter2019weak,
+moudgalya2022quantum}. Shiraishi and Mori introduced a systematic
+embedding construction in which a target subspace is annihilated by a set
+of local projectors appearing in the Hamiltonian~\cite{shiraishi2017systematic}.
+In the PXP model itself, approximate scars can be rendered nearly perfect
+by suitable deformations that reveal an emergent SU(2)
+structure~\cite{choi2019emergent}, and Lin and Motrunich constructed exact
+scar eigenstates in the form of matrix-product states of bond dimension
+two~\cite{lin2019exact}. Scar states can also be built from the compact
+localized states of flat-band lattices~\cite{kuno2020flat}.
+
+\subsubsection{Floquet scars.}
+Floquet ETH predicts that every Floquet eigenstate is locally
+indistinguishable from the infinite-temperature state. A Floquet scar is a
+Floquet eigenstate that violates this prediction, for instance by having
+sub-volume-law entanglement or local expectation values that differ from
+$\mathrm{Tr}_sO/D_s$. Because the thermal background of a driven system is
+featureless, such states stand out even more sharply than their static
+counterparts.
+
+Mizuta, Takasan and Kawakami constructed a model with exact Floquet scars
+based on the Rydberg blockade~\cite{mizuta2020exact}. Their binary drive
+alternates between two static Hamiltonians defined in the blockaded
+Hilbert space of a chain with open boundary conditions and a number of
+sites $L$ that is a multiple of four:
+\begin{equation}
+  H(t) =
+  \begin{cases}
+    H_X, & 0\le t<T_1,\\
+    H_Y, & T_1\le t<T_1+T_2 = T,
+  \end{cases}
+  \qquad
+  U_F = e^{-iH_YT_2}\,e^{-iH_XT_1} .
+  \label{mr:eq:mizuta}
+\end{equation}
+Here, with $X_i$, $Y_i$ and $Z_i$ denoting Pauli operators, $H_X$ is the
+PXP model and $H_Y = \sum_ic_iP_{i-1}Y_iP_{i+1}$ (with appropriate
+boundary terms) is a ``PY$_4$P'' model with the site-dependent coefficient
+$c_i = \sqrt2\cos(i\pi/2-\pi/4)$ of period four. The two Hamiltonians are
+related by the unitary transformation
+$H_Y = U_ZH_XU_Z^\dagger$ with
+$U_Z = \exp(-i\tfrac{\pi}{4}\sum_ic_iZ_i)$, so that $H_Y$ inherits the
+non-integrability of the PXP model, yet $[H_X,H_Y]\neq0$. The PXP model
+possesses four exact scar eigenstates of the matrix-product form found by
+Lin and Motrunich~\cite{lin2019exact}, and $H_Y$ possesses four analogous
+scar eigenstates. The key observation is that the two sets of four states
+span the \emph{same} four-dimensional subspace $\mathcal{S}$. Because
+$\mathcal{S}$ is invariant under both $e^{-iH_XT_1}$ and $e^{-iH_YT_2}$,
+it is invariant under $U_F$, and the restriction of $U_F$ to $\mathcal{S}$
+is a $4\times4$ unitary matrix whose four eigenvectors are exact Floquet
+eigenstates of the driven chain. These states have low entanglement and
+avoid thermalization to infinite temperature for any non-zero $T_1$ and
+$T_2$, without fine-tuning of the switching times. The remainder of the
+spectrum is thermal: the mean level-spacing ratio approaches the CUE value
+$\simeq0.60$ in the absence of time-reversal symmetry and the COE value
+$\simeq0.53$ when $T_1 = T_2$, for which the model is time-reversal
+symmetric, and the average entanglement entropy of the Floquet eigenstates
+approaches its infinite-temperature value as $L$ increases. Consequently,
+initial states within $\mathcal{S}$ display persistent, non-decaying
+dynamics, both stroboscopically and within the micromotion, whereas all
+other initial states thermalize to infinite temperature. Notably, the
+latter include the $|\mathbb{Z}_2\rangle$ state, which exhibits long-lived
+revivals in the static PXP model but does not belong to $\mathcal{S}$.
+Initial-state preparation is thus central to this example: the protection
+applies only to a four-dimensional subspace of an exponentially large
+Hilbert space, which coexists with a thermalizing background. Mizuta
+\emph{et al} also generalized the construction to drives composed of
+time-dependent PXP-type Hamiltonians that share the same scar subspace,
+and discussed possible implementations with Rydberg atoms.
+
+Other routes to Floquet scars have been explored. Sugiura, Kuwahara and
+Saito rigorously proved the existence of scar states intrinsic to
+periodically driven PXP-type systems without disorder, by constructing
+explicit Floquet eigenstates, and showed how driven Hamiltonians hosting
+Floquet scars can be engineered systematically~\cite{sugiura2021many}.
+Mukherjee \emph{et al} showed that, in a periodically driven Rydberg
+chain, the drive frequency acts as a tuning parameter for several
+re-entrant transitions between ergodic and non-ergodic regimes: in the
+former, correlation functions thermalize rapidly and the Floquet spectrum
+contains no scars, whereas in the latter, scars in the Floquet spectrum
+control long-lived coherent dynamics~\cite{mukherjee2020collapse}. Pai and
+Pretko studied a Floquet quantum circuit that conserves a U(1) charge and
+its dipole moment, and found that, while most initial states heat to near
+infinite temperature, a small number of states flow to localized steady
+states, which they termed dynamical scars; these states have large overlap
+with easily prepared product states~\cite{pai2019dynamical}. The ``scar
+points'' of Haldar \emph{et al}, mentioned in Section~\ref{mr:sec:flat},
+refer to a distinct phenomenon, in which an emergent conservation law
+affects the entire Floquet spectrum rather than a small number of
+eigenstates~\cite{haldar2021dynamical}.
+
+Periodic driving can also stabilize scars that are only approximate in
+the static system. Bluvstein \emph{et al} observed, in Rydberg-atom arrays
+of up to 200 atoms in one and two dimensions, that the revivals associated
+with quantum many-body scars can be stabilized by periodic driving, which
+generates a robust subharmonic response akin to discrete time-crystalline
+order~\cite{bluvstein2021controlling}. Maskara \emph{et al} developed a
+theory of this phenomenon, showing how periodic driving steers
+entanglement and enables discrete time-crystalline order through
+scars~\cite{maskara2021discrete}.
+
+In terms of the three questions, Floquet scars restrict the dynamics
+through a subspace that is invariant under the Floquet operator, typically
+because it is shared by all instantaneous Hamiltonians or protected by a
+spectrum-generating structure. Only initial states within, or with large
+overlap with, that subspace benefit. Memory is demonstrated by fidelity
+revivals $\mathcal{F}(nT) = |\langle\psi_0|\psi(nT)\rangle|^2$, by
+persistent oscillations of local observables such as the density of
+Rydberg excitations, and, at the level of eigenstates, by entanglement
+outliers and anomalous overlaps of Floquet eigenstates with simple product
+states. Exact Floquet scars, as in the construction of Mizuta \emph{et
+al}, are permanent within their subspace but generally fragile with
+respect to perturbations that do not preserve it; approximate scars, such
+as those stabilized in experiment, provide protection over a long but
+finite time.
+
+%-----------------------------------------------------------------------
+\subsection{Comparative perspective}
+\label{mr:sec:compare}
+%-----------------------------------------------------------------------
+
+Table~\ref{mr:tab:mechanisms} compares the four mechanisms. Each restricts
+the effective connectivity of the Floquet operator in Hilbert space, but
+in a different way: MBL through an extensive set of quasi-local
+conservation laws, HSF through an exponential number of dynamically
+disconnected subspaces, Floquet flat bands through exact destructive
+interference within a cycle, and scars through invariant subspaces of
+vanishing measure. The mechanisms differ correspondingly in the initial
+states they protect. MBL protects essentially all product states; flat
+bands protect all states stroboscopically, but only at or near a
+fine-tuned point; HSF protects states according to the fragment to which
+they belong; and scars protect only a vanishing fraction of states.
+
+\begin{table}[t]
+\caption{Comparison of the routes to evade Floquet heating discussed in
+Section~\ref{mr:sec:evasion}, organized by the three questions posed at
+its beginning and by the lifetime of the protection.}
+\label{mr:tab:mechanisms}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.2cm}p{3.1cm}p{2.8cm}p{3.5cm}p{2.3cm}@{}}
+\toprule
+\mrrag Mechanism & \mrrag Restriction on the dynamics
+& \mrrag Protected initial states & \mrrag Diagnostics of memory
+& \mrrag Lifetime \tabularnewline
+\midrule
+\mrrag Many-body localization~\cite{ponte2015many, lazarides2015fate,
+  abanin2016theory, bordia2017periodically}
+& \mrrag Extensive set of quasi-local integrals of motion of $U_F$, emergent
+  from disorder
+& \mrrag Essentially all product states
+& \mrrag Poissonian quasienergy statistics; area-law Floquet eigenstates;
+  logarithmic entanglement growth; persistent imbalance
+& \mrrag Permanent above a threshold frequency, if MBL is asymptotically
+  stable \tabularnewline
+\addlinespace
+\mrrag Hilbert-space fragmentation~\cite{ghosh2023prethermal,
+  ghosh2024signatures, ghosh2025destructive}
+& \mrrag Exponentially many Krylov subspaces of the leading-order $H_F$ at
+  special frequencies
+& \mrrag States in small fragments, especially frozen states
+& \mrrag Entanglement saturating at the Page value of the fragment;
+  autocorrelations above the Mazur bound; periodic unscrambling of OTOCs
+& \mrrag Prethermal; set by higher orders in $J/V_1$ \tabularnewline
+\addlinespace
+\mrrag Floquet flat bands~\cite{banerjee2025exact, ghosh2025heating}
+& \mrrag Exact echo within each cycle, $U_F = \mathbb{I}$
+& \mrrag All states, stroboscopically
+& \mrrag Floquet bandwidth and quasienergy distribution; delayed dip of the
+  spectral form factor; slow entanglement growth
+& \mrrag Exact at the flat-band point; prethermal near it \tabularnewline
+\addlinespace
+\mrrag Many-body scars~\cite{mizuta2020exact, sugiura2021many,
+  mukherjee2020collapse, bluvstein2021controlling}
+& \mrrag Subspace invariant under $U_F$
+& \mrrag States in, or strongly overlapping with, the scar subspace
+& \mrrag Fidelity revivals; persistent local oscillations; entanglement
+  outliers among Floquet eigenstates
+& \mrrag Exact in fine-tuned models; otherwise prethermal \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further themes emerge. The first is the role of interference. The
+special frequencies of prethermal fragmentation, the zeros of the Bessel
+function in dynamical localization, the freezing points of strongly
+driven systems and the echo condition underlying exact flat bands all
+reflect the destructive interference of amplitudes accumulated during a
+cycle. Interference can be engineered with considerable precision, but it
+is inherently sensitive to deviations of the drive. The second theme is
+the trade-off between exactness and robustness. Exact constructions, such
+as $U_F = \mathbb{I}$ or an exactly invariant scar subspace, are typically
+fine-tuned, and generic perturbations restore heating; however, they
+usually do so only on time scales that grow as the perturbation is
+reduced. Apart from MBL, whose asymptotic stability remains under debate,
+the protection afforded by these mechanisms is therefore best regarded as
+prethermal.
+
+Several open questions follow. How do the lifetimes of prethermal
+fragmentation and of near-flat-band regimes scale with the drive
+parameters in the thermodynamic limit, and can they be bounded rigorously,
+in analogy with the high-frequency bounds of
+Section~\ref{mr:sec:highfreq}? Can Floquet MBL survive in higher
+dimensions or with long-range interactions, where static MBL is believed
+to be unstable? How robust are interference-based mechanisms to noise and
+timing errors in realistic experiments? Can different mechanisms be
+combined, for instance by engineering scars within the fragments of a
+fragmented Floquet Hamiltonian, as suggested by systems in which scars and
+fragmentation appear at different drive frequencies~\cite{ghosh2026floquet}?
+And how can the Floquet bandwidth and the structure of Floquet
+eigenstates be measured directly in quantum simulators?
+
+Even when driving ultimately restores thermal behaviour, a long-lived
+intermediate regime can support observable many-body dynamics. This
+observation leads naturally to Floquet prethermalization, which provides
+a generic route to long-lived non-equilibrium phases of matter, requiring
+neither disorder nor fine-tuning, and which, together with its
+paradigmatic application to discrete time crystals, is the subject of the
+discussion that follows.
+
+\endgroup
+
+
+
+
+
+
+
+\ifdefined\ReviewMasterDocument\else
+\bibliographystyle{unsrtnat}
+\bibliography{bibliography/Debashish_Dutta, bibliography/Shashank_Mishra, bibliography/Mahbub_Rahaman, bibliography/Sk_Anisur}
+\fi
+\end{document}

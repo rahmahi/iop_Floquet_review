@@ -1,0 +1,68 @@
+Floquet review — reading and writing session
+
+Original request
+
+“read FloquetReviewOutline.pdf file, the yellow part is something I am going to write, give me a list of articles and review article that will be basics and contents i can go through to write. make points to write efficiently”
+
+Scope and progress
+
+Mahbub’s yellow highlight on page 1 of FloquetReviewOutline.pdf covers all of Section 3 (Floquet thermalization) and the beginning of Section 4 through many-body scars. The following discussion of Floquet prethermalization and discrete time crystals belongs to the next part of the outline. The reading guide is complete. Manuscript drafting has not started in this session.
+
+Two questions connect the sections. How does a periodically driven system absorb energy? Which states can retain memory despite the drive?
+
+Reviews to read first
+
+1. R. Moessner and S. L. Sondhi, “Equilibration and order in quantum Floquet matter” (2017). Start with equilibration and Fig. 1. Look at how the expectation value of a local observable varies across Floquet eigenstates.
+   https://www.nature.com/articles/nphys4106
+
+2. L. D’Alessio, Y. Kafri, A. Polkovnikov and M. Rigol, “From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics” (2016). Read selectively for the diagonal ensemble, local observables and static ETH. Ask what takes the place of energy density when periodic driving removes energy conservation.
+   https://arxiv.org/abs/1509.06411
+
+3. S. Moudgalya, B. A. Bernevig and N. Regnault, “Quantum many-body scars and Hilbert space fragmentation: a review of exact results” (2022). Use the definitions and examples to distinguish disconnected dynamical sectors from exceptional nonthermal eigenstates.
+   https://arxiv.org/abs/2109.00548
+
+Section 3 — four paragraphs
+
+1. Define the observable and infinite-temperature benchmark. Take an isolated interacting spin or fermion lattice and measure the energy density of a reference Hamiltonian H₀ after each drive cycle. For a bounded system, the infinite-temperature benchmark is finite. For a local observable O in a conserved sector s of dimension D, the benchmark is Trₛ(O)/D. The full state still evolves unitarily.
+   A. Lazarides, A. Das and R. Moessner, “Equilibrium states of generic quantum systems subject to periodic driving” (2014).
+   https://arxiv.org/abs/1403.2946
+
+2. Explain the heating rate. Introduce exchange of drive quanta mℏΩ. In Ikeda and Polkovnikov’s treatment, the mismatch between approximate and exact one-cycle evolution generates transitions between eigenstates of an approximate effective Hamiltonian. A population rate equation predicts energy absorption. Start with Fig. 1, which compares bare FGR, Floquet FGR and direct time evolution under weak and strong driving.
+   T. N. Ikeda and A. Polkovnikov, “Fermi’s golden rule for heating in strongly driven Floquet systems” (2021).
+   https://arxiv.org/pdf/2105.02228
+
+3. Illustrate the kinetic picture. In a shaken lattice of weakly interacting fermions, collisions redistribute Floquet-band occupations and can exchange energy with the drive. Use the heating-rate calculation for a shaken-lattice realization of the Haldane model to connect back to Section 2 on Floquet engineering.
+   M. Genske and A. Rosch, “Floquet-Boltzmann equation for periodically driven Fermi systems” (2015).
+   https://journals.aps.org/pra/abstract/10.1103/PhysRevA.92.062108
+
+4. Explain the late-time local value using exact Floquet eigenstates. After dephasing, the stroboscopic average of O is a weighted average of diagonal matrix elements. If all relevant diagonal elements approach Trₛ(O)/D, initial-state weights drop out of the local prediction within that sector. The kinetic calculation predicts the heating rate. Floquet ETH explains the endpoint. Use Lazarides et al. above for the local-observable argument and the following paper for spin-chain numerics, eigenphase statistics and finite-size effects.
+   L. D’Alessio and M. Rigol, “Long-time behavior of periodically driven isolated interacting lattice systems” (2014).
+   https://arxiv.org/abs/1402.5141
+
+Section 4 — one paragraph per mechanism
+
+For each paper, identify the restriction on the dynamics, the initial states that benefit and the observable that demonstrates memory.
+
+1. Many-body localization. Discuss a disordered interacting one-dimensional chain and quasi-local integrals of motion. In the localized regime local memory survives sufficiently weak driving. Area-law entanglement of individual Floquet eigenstates and logarithmic growth of entanglement after a product-state quench describe two different measurements.
+   P. Ponte, Z. Papić, F. Huveneers and D. A. Abanin, “Many-body localization in periodically driven systems” (2015).
+   https://arxiv.org/abs/1410.8518
+
+2. Hilbert-space fragmentation. At special drive frequencies the leading effective Hamiltonian has constrained hopping. Even at fixed particle number, the dynamics disconnects sets of configurations. Fig. 1(a) compares entanglement with the value characteristic of the accessible fragment. Specify that the driven realization exhibits prethermal fragmentation over a finite time window.
+   S. Ghosh, I. Paul and K. Sengupta, “Prethermal fragmentation in a periodically driven Fermionic chain” (2023).
+   https://arxiv.org/pdf/2212.03892
+
+3. Floquet flat bands. Focus on the many-body quasienergy spectrum. In the two-rate protocols studied, tuned commensurate drives produce coherent reversal within a cycle and an exactly flat spectrum. Nearby, a narrow bandwidth accompanies long-lived heating suppression. Use bandwidth and stroboscopic correlations as diagnostics.
+   T. Banerjee, S. Choudhury and K. Sengupta, “Exact Floquet flat band and heating suppression via two-rate drive protocols” (2024).
+   https://arxiv.org/abs/2404.06536
+
+4. Many-body scars. A binary-driven chain under Rydberg blockade hosts an exact four-dimensional subspace that avoids infinite-temperature thermalization. The protected subspace coexists with a thermalizing background, making initial-state preparation central to the example.
+   K. Mizuta, K. Takasan and N. Kawakami, “Exact Floquet quantum many-body scars under Rydberg blockade” (2020).
+   https://arxiv.org/abs/2004.04431
+
+Drafting order and handoff
+
+Read Moessner–Sondhi, Lazarides–Das–Moessner and Fig. 1 of Ikeda–Polkovnikov, then draft Section 3. Draft the four mechanism paragraphs from their respective primary papers. Suggested closing thought for the handoff: even when driving ultimately restores thermal behavior, a long-lived intermediate regime can support observable many-body dynamics.
+
+Prompt to resume in this repository
+
+“Read FloquetReviewChat.txt and resume my yellow-highlighted contribution to FloquetReviewOutline.pdf. Start with the four-paragraph plan for Section 3.”

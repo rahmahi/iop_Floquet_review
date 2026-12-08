@@ -1,0 +1,2 @@
+# Claude Code transcripts: keep them out of text diffs and collapse them on GitHub.
+claude_session/**/*.jsonl -diff linguist-generated

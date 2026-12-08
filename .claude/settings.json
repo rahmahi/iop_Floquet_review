@@ -1,0 +1,17 @@
+{
+  "cleanupPeriodDays": 36500,
+  "plansDirectory": "claude_session/plans",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/setup_claude_session.sh --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
